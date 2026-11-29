@@ -361,20 +361,6 @@
       "blocked": 6
     },
     {
-      "id": "bitnami-labs/sealed-secrets",
-      "repo": "https://bitnami-labs.github.io/sealed-secrets/",
-      "repo_name": "bitnami-labs",
-      "chart": "sealed-secrets",
-      "stars": 102,
-      "homepage": "https://github.com/bitnami-labs/sealed-secrets",
-      "release_notes_url": "",
-      "latest": "",
-      "pairs": 0,
-      "blocked": 0,
-      "failed": 1,
-      "error": "https://bitnami-labs.github.io/sealed-secrets/index.yaml: 404 Not Found"
-    },
-    {
       "id": "bootc/netbox",
       "repo": "https://charts.boo.tc",
       "repo_name": "bootc",
@@ -780,6 +766,18 @@
       "release_notes_url": "",
       "latest": "1.50.8",
       "pairs": 60,
+      "blocked": 0
+    },
+    {
+      "id": "couchdb/couchdb",
+      "repo": "https://apache.github.io/couchdb-helm/",
+      "repo_name": "couchdb",
+      "chart": "couchdb",
+      "stars": 12,
+      "homepage": "https://couchdb.apache.org/",
+      "release_notes_url": "",
+      "latest": "4.6.3",
+      "pairs": 19,
       "blocked": 0
     },
     {
@@ -1563,6 +1561,18 @@
       "blocked": 1
     },
     {
+      "id": "grafana/k6-operator",
+      "repo": "https://grafana.github.io/helm-charts",
+      "repo_name": "grafana",
+      "chart": "k6-operator",
+      "stars": 12,
+      "homepage": "https://k6.io",
+      "release_notes_url": "",
+      "latest": "4.7.0",
+      "pairs": 19,
+      "blocked": 0
+    },
+    {
       "id": "grafana/k8s-monitoring",
       "repo": "https://grafana.github.io/helm-charts",
       "repo_name": "grafana",
@@ -1620,6 +1630,18 @@
       "release_notes_url": "",
       "latest": "1.6.10",
       "pairs": 76,
+      "blocked": 0
+    },
+    {
+      "id": "groundhog2k/rabbitmq",
+      "repo": "https://groundhog2k.github.io/helm-charts/",
+      "repo_name": "groundhog2k",
+      "chart": "rabbitmq",
+      "stars": 12,
+      "homepage": "",
+      "release_notes_url": "",
+      "latest": "2.3.11",
+      "pairs": 19,
       "blocked": 0
     },
     {
@@ -1763,6 +1785,18 @@
       "homepage": "https://www.influxdata.com/products/influxdb/",
       "release_notes_url": "",
       "latest": "2.1.2",
+      "pairs": 19,
+      "blocked": 0
+    },
+    {
+      "id": "influxdata/telegraf",
+      "repo": "https://helm.influxdata.com/",
+      "repo_name": "influxdata",
+      "chart": "telegraf",
+      "stars": 12,
+      "homepage": "https://www.influxdata.com/time-series-platform/telegraf/",
+      "release_notes_url": "",
+      "latest": "1.8.79",
       "pairs": 19,
       "blocked": 0
     },
@@ -1947,20 +1981,6 @@
       "blocked": 0
     },
     {
-      "id": "k8s-dashboard/kubernetes-dashboard",
-      "repo": "https://kubernetes.github.io/dashboard",
-      "repo_name": "k8s-dashboard",
-      "chart": "kubernetes-dashboard",
-      "stars": 365,
-      "homepage": "https://github.com/kubernetes/dashboard",
-      "release_notes_url": "",
-      "latest": "",
-      "pairs": 0,
-      "blocked": 0,
-      "failed": 1,
-      "error": "https://kubernetes.github.io/dashboard/index.yaml: 404 Not Found"
-    },
-    {
       "id": "kafka-ui/kafka-ui",
       "repo": "https://ui.charts.kafbat.io/",
       "repo_name": "kafka-ui",
@@ -2021,6 +2041,18 @@
       "blocked": 11
     },
     {
+      "id": "kiali/kiali-server",
+      "repo": "https://kiali.org/helm-charts",
+      "repo_name": "kiali",
+      "chart": "kiali-server",
+      "stars": 12,
+      "homepage": "https://github.com/kiali/kiali",
+      "release_notes_url": "",
+      "latest": "2.35.0",
+      "pairs": 19,
+      "blocked": 0
+    },
+    {
       "id": "kong-z/graylog",
       "repo": "https://charts.kong-z.com/",
       "repo_name": "kong-z",
@@ -2079,6 +2111,18 @@
       "latest": "53.6.0",
       "pairs": 44,
       "blocked": 13
+    },
+    {
+      "id": "kubevela/vela-core",
+      "repo": "https://kubevela.github.io/charts",
+      "repo_name": "kubevela",
+      "chart": "vela-core",
+      "stars": 12,
+      "homepage": "https://kubevela.io",
+      "release_notes_url": "",
+      "latest": "1.11.2",
+      "pairs": 19,
+      "blocked": 0
     },
     {
       "id": "kubeview/kubeview",
@@ -2345,20 +2389,6 @@
       "blocked": 14
     },
     {
-      "id": "minio/minio",
-      "repo": "https://helm.min.io/",
-      "repo_name": "minio",
-      "chart": "minio",
-      "stars": 54,
-      "homepage": "https://min.io",
-      "release_notes_url": "",
-      "latest": "",
-      "pairs": 0,
-      "blocked": 0,
-      "failed": 1,
-      "error": "chart minio is not in https://helm.min.io/"
-    },
-    {
       "id": "mojo2600/pihole",
       "repo": "https://mojo2600.github.io/pihole-kubernetes/",
       "repo_name": "mojo2600",
@@ -2383,18 +2413,6 @@
       "blocked": 0
     },
     {
-      "id": "mysql-operator/mysql-operator",
-      "repo": "https://mysql.github.io/mysql-operator/",
-      "repo_name": "mysql-operator",
-      "chart": "mysql-operator",
-      "stars": 13,
-      "homepage": "",
-      "release_notes_url": "",
-      "latest": "2.3.2",
-      "pairs": 0,
-      "blocked": 0
-    },
-    {
       "id": "nats/nats",
       "repo": "https://nats-io.github.io/k8s/helm/charts/",
       "repo_name": "nats",
@@ -2414,8 +2432,8 @@
       "stars": 26,
       "homepage": "https://netbox.dev/",
       "release_notes_url": "",
-      "latest": "8.4.0",
-      "pairs": 490,
+      "latest": "8.4.1",
+      "pairs": 509,
       "blocked": 67
     },
     {
@@ -3359,20 +3377,6 @@
       "blocked": 0
     },
     {
-      "id": "twuni/docker-registry",
-      "repo": "https://helm.twun.io",
-      "repo_name": "twuni",
-      "chart": "docker-registry",
-      "stars": 49,
-      "homepage": "https://hub.docker.com/_/registry/",
-      "release_notes_url": "",
-      "latest": "",
-      "pairs": 0,
-      "blocked": 0,
-      "failed": 1,
-      "error": "Get \"https://helm.twun.io/index.yaml\": dial tcp: lookup helm.twun.io on 127.0.0.53:53: no such host"
-    },
-    {
       "id": "unleash/unleash",
       "repo": "https://docs.getunleash.io/helm-charts/",
       "repo_name": "unleash",
@@ -3541,18 +3545,6 @@
       "blocked": 0
     },
     {
-      "id": "wso2/mysql",
-      "repo": "https://helm.wso2.com",
-      "repo_name": "wso2",
-      "chart": "mysql",
-      "stars": 13,
-      "homepage": "https://www.mysql.com/",
-      "release_notes_url": "",
-      "latest": "1.6.9",
-      "pairs": 0,
-      "blocked": 0
-    },
-    {
       "id": "ygqygq2/nacos",
       "repo": "https://ygqygq2.github.io/charts/",
       "repo_name": "ygqygq2",
@@ -3572,8 +3564,8 @@
       "stars": 12,
       "homepage": "https://yourls.org",
       "release_notes_url": "",
-      "latest": "8.10.13",
-      "pairs": 208,
+      "latest": "8.10.14",
+      "pairs": 227,
       "blocked": 8
     },
     {

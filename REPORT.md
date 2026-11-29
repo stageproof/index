@@ -4,20 +4,11 @@ These numbers are chart defaults only. They are not a check of any cluster's val
 
 The stored files were checked against Kubernetes 1.35. A removed API is a finding about that minor.
 
-Newest adjacent upgrade: 10 charts blocked, 4 not checked, 280 passed, 0 with no adjacent step. That is 294 charts with a stored pair.
+Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
 
-300 charts are listed. 294 have a stored pair.
+300 charts are listed. 300 have a stored pair.
 
-Catalog charts with no stored pair:
-
-- `bitnami-labs/sealed-secrets`: https://bitnami-labs.github.io/sealed-secrets/index.yaml: 404 Not Found
-- `k8s-dashboard/kubernetes-dashboard`: https://kubernetes.github.io/dashboard/index.yaml: 404 Not Found
-- `minio/minio`: chart minio is not in https://helm.min.io/
-- `mysql-operator/mysql-operator`
-- `twuni/docker-registry`: Get "https://helm.twun.io/index.yaml": dial tcp: lookup helm.twun.io on 127.0.0.53:53: no such host
-- `wso2/mysql`
-
-Upgrade pairs: 21935. Blocked: 1857. Not checked: 818. Passed: 19260.
+Upgrade pairs: 22087. Blocked: 1857. Not checked: 837. Passed: 19393.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -43,7 +34,7 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 
 - `v0.4.0`: 19366
 - `v0.5.1`: 1656
-- `v0.5.2`: 742
+- `v0.5.2`: 894
 - `v0.5.0`: 171
 
 ## Blocker rules

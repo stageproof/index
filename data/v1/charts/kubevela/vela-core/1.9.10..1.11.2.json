@@ -1,0 +1,189 @@
+{
+  "from_sha256": "e38ffafdb1e273f3a46629020956e9bf4b7c26c14a29aa817c2447150b098ff5",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "1.9.10",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 46 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "upgrade signals",
+          "status": "warn",
+          "summary": "4 named changes"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "3 new or changed image tags checked"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "pass",
+          "summary": "Kubernetes 1.35.0 accepted the upgrade"
+        },
+        {
+          "name": "impact",
+          "status": "warn",
+          "summary": "Compared stored objects for 20 of 25 objects, and rendered objects for the rest."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "pass",
+          "summary": "current Kubernetes was checked by API server 1.35.0"
+        }
+      ],
+      "exit_code": 0,
+      "findings": [
+        {
+          "message": "Helm will delete objects the new chart does not render: ComponentDefinition/stageproof-check/cron-task, ComponentDefinition/stageproof-check/daemon, ComponentDefinition/stageproof-check/k8s-objects, ComponentDefinition/stageproof-check/raw, ComponentDefinition/stageproof-check/ref-objects, ComponentDefinition/stageproof-check/task, ComponentDefinition/stageproof-check/webservice, ComponentDefinition/stageproof-check/worker, PolicyDefinition/stageproof-check/apply-once, PolicyDefinition/stageproof-check/envbinding, PolicyDefinition/stageproof-check/garbage-collect, PolicyDefinition/stageproof-check/override, PolicyDefinition/stageproof-check/read-only, PolicyDefinition/stageproof-check/replication, PolicyDefinition/stageproof-check/resource-update, PolicyDefinition/stageproof-check/shared-resource, PolicyDefinition/stageproof-check/take-over, PolicyDefinition/stageproof-check/topology, TraitDefinition/stageproof-check/affinity, TraitDefinition/stageproof-check/annotations, TraitDefinition/stageproof-check/command, TraitDefinition/stageproof-check/configmap, TraitDefinition/stageproof-check/container-image, TraitDefinition/stageproof-check/container-ports, TraitDefinition/stageproof-check/cpuscaler, TraitDefinition/stageproof-check/env, TraitDefinition/stageproof-check/expose, TraitDefinition/stageproof-check/gateway, TraitDefinition/stageproof-check/hostalias, TraitDefinition/stageproof-check/hpa, TraitDefinition/stageproof-check/ingress, TraitDefinition/stageproof-check/ingress-1-20, TraitDefinition/stageproof-check/init-container, TraitDefinition/stageproof-check/json-merge-patch, TraitDefinition/stageproof-check/json-patch, TraitDefinition/stageproof-check/k8s-update-strategy, TraitDefinition/stageproof-check/labels, TraitDefinition/stageproof-check/lifecycle, TraitDefinition/stageproof-check/nocalhost, TraitDefinition/stageproof-check/node-affinity, TraitDefinition/stageproof-check/pure-ingress, TraitDefinition/stageproof-check/pvc, TraitDefinition/stageproof-check/resource, TraitDefinition/stageproof-check/scaler, TraitDefinition/stageproof-check/service-account, TraitDefinition/stageproof-check/service-binding, TraitDefinition/stageproof-check/sidecar, TraitDefinition/stageproof-check/startup-probe, TraitDefinition/stageproof-check/storage, TraitDefinition/stageproof-check/topologyspreadconstraints, TraitDefinition/stageproof-check/volumes, WorkflowStepDefinition/stageproof-check/apply-application, WorkflowStepDefinition/stageproof-check/apply-application-in-parallel, WorkflowStepDefinition/stageproof-check/apply-component, WorkflowStepDefinition/stageproof-check/apply-deployment, WorkflowStepDefinition/stageproof-check/apply-object, WorkflowStepDefinition/stageproof-check/apply-remaining, WorkflowStepDefinition/stageproof-check/apply-terraform-config, WorkflowStepDefinition/stageproof-check/apply-terraform-provider, WorkflowStepDefinition/stageproof-check/build-push-image, WorkflowStepDefinition/stageproof-check/check-metrics, WorkflowStepDefinition/stageproof-check/clean-jobs, WorkflowStepDefinition/stageproof-check/collect-service-endpoints, WorkflowStepDefinition/stageproof-check/create-config, WorkflowStepDefinition/stageproof-check/delete-config, WorkflowStepDefinition/stageproof-check/depends-on-app, WorkflowStepDefinition/stageproof-check/deploy, WorkflowStepDefinition/stageproof-check/deploy-cloud-resource, WorkflowStepDefinition/stageproof-check/deploy2env, WorkflowStepDefinition/stageproof-check/deploy2runtime, WorkflowStepDefinition/stageproof-check/export-data, WorkflowStepDefinition/stageproof-check/export-service, WorkflowStepDefinition/stageproof-check/export2config, WorkflowStepDefinition/stageproof-check/export2secret, WorkflowStepDefinition/stageproof-check/generate-jdbc-connection, WorkflowStepDefinition/stageproof-check/list-config, WorkflowStepDefinition/stageproof-check/notification, WorkflowStepDefinition/stageproof-check/print-message-in-status, WorkflowStepDefinition/stageproof-check/read-config, WorkflowStepDefinition/stageproof-check/read-object, WorkflowStepDefinition/stageproof-check/request, WorkflowStepDefinition/stageproof-check/share-cloud-resource, WorkflowStepDefinition/stageproof-check/step-group, WorkflowStepDefinition/stageproof-check/suspend, WorkflowStepDefinition/stageproof-check/vela-cli, WorkflowStepDefinition/stageproof-check/webhook.",
+          "rule_id": "impact.delete",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD applicationrevisions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/applicationrevisions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD applications.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/applications.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD componentdefinitions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/componentdefinitions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD definitionrevisions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/definitionrevisions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD packages.cue.oam.dev under crds/ changed (the file is new). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/packages.cue.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD policies.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/policies.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD policydefinitions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/policydefinitions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD resourcetrackers.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/resourcetrackers.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD traitdefinitions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/traitdefinitions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD workflows.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/workflows.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD workflowstepdefinitions.core.oam.dev under crds/ changed (the file contents changed). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/workflowstepdefinitions.core.oam.dev",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-vela-core",
+          "message": "Chart default `image.tag` changed from `v1.9.10` to `v1.11.2` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-cluster-gateway",
+          "message": "Chart default `multicluster.clusterGateway.image.tag` changed from `v1.9.0-alpha.2` to `v1.9.2@sha256:7cc34439263689a4d11042db38ce54f5da893d8e533c01917f2450dcf11a0544` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "multicluster.clusterGateway.image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-cluster-gateway changed at spec.template.spec.containers[name=stageproof-rel-vela-core-cluster-gateway].args. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-cluster-gateway",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-vela-core changed at spec.template.spec.containers[name=stageproof-rel].args. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-vela-core",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "detail": "Stageproof does not read that project's upgrade notes. A skip of more than one minor version, or a new major version, is named here and does not block.",
+          "message": "Chart version moves from 1.9.10 to 1.11.2, skipping 1 minor version.",
+          "rule_id": "helm.release.version_span",
+          "severity": "warning"
+        },
+        {
+          "detail": "This is the chart's declared application version. It is not a test that the registry tag exists.",
+          "message": "appVersion moves from 1.9.10 to 1.11.2. The image that the chart runs may change with it.",
+          "rule_id": "helm.release.app_version_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
+          "message": "2 container images changed. Deployment/stageproof-check/stageproof-rel-cluster-gateway.template.spec.containers[0] stageproof-rel-vela-core-cluster-gateway container moves from oamdev/cluster-gateway:v1.9.0-alpha.2 to oamdev/cluster-gateway:v1.9.2@sha256:7cc34439263689a4d11042db38ce54f5da893d8e533c01917f2450dcf11a0544. Deployment/stageproof-check/stageproof-rel-vela-core.template.spec.containers[0] stageproof-rel container moves from oamdev/vela-core:v1.9.10 to oamdev/vela-core:v1.11.2.",
+          "rule_id": "helm.image.changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "A rehearsal installs the chart into an empty cluster. It does not upgrade data that is already there. An empty-cluster result of 0 restarts does not mean an existing workload stayed up.",
+          "message": "This chart ships custom resource definitions, and the application it runs is changing. Custom resources that already exist on a real cluster are not in this check.",
+          "rule_id": "helm.operator.existing_custom_resources",
+          "severity": "warning"
+        },
+        {
+          "detail": "Webhook configurations and API services would call an address that is not running. Objects without a name cannot be applied.",
+          "message": "Not sent to the API server: APIService/default/v1alpha1.cluster.core.oam.dev, MutatingWebhookConfiguration/stageproof-check/stageproof-rel-vela-core-admission, ValidatingWebhookConfiguration/stageproof-check/stageproof-rel-vela-core-admission, APIService/default/v1alpha1.cluster.core.oam.dev, MutatingWebhookConfiguration/stageproof-check/stageproof-rel-vela-core-admission, ValidatingWebhookConfiguration/stageproof-check/stageproof-rel-vela-core-admission.",
+          "rule_id": "k8s.apply.not_exercised",
+          "severity": "info"
+        }
+      ],
+      "head_ref": "1.11.2",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "PASSED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://kubevela.github.io/charts --chart vela-core --from 1.9.10 --to 1.11.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.5.2",
+  "to_sha256": "8ffe4b32bde78a934201b1f49fbeaad422b10f426dc131fab272424207c1b962"
+}

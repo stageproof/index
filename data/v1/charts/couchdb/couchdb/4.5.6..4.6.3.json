@@ -1,0 +1,28 @@
+{
+  "from_sha256": "574b51577f5edf5273225a3e3808c58c8ce893510086be95894573db6a19a624",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "4.5.6",
+      "checked": "files",
+      "checks": [
+        {
+          "name": "baseline helm template",
+          "status": "fail",
+          "summary": "helm template 4.5.6 failed: exit status 1\nError: template: couchdb/templates/statefulset.yaml:25:28: executing \"couchdb/templates/statefulset.yaml\" at <include (print $.Template.BasePath \"/configmap.yaml\") .>: error calling include: template: couchdb/templates/configmap.yaml:12:54: executing \"couchdb/templates/configmap.yaml\" at <include \"couchdb.uuid\" .>: error calling include: template: couchdb/templates/_helpers.tpl:101:107: executing \"couchdb.uuid\" at <dict>: can't evaluate field uuid in type string\n\nUse --debug flag to render out invalid YAML"
+        }
+      ],
+      "exit_code": 2,
+      "head_ref": "4.6.3",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "NOT CHECKED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://apache.github.io/couchdb-helm/ --chart couchdb --from 4.5.6 --to 4.6.3 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.5.2",
+  "to_sha256": "33a028ac76293c039d382d507800f4510dc1a3ad8050f1d43f2e61b2e7138864"
+}
