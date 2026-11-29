@@ -128,7 +128,7 @@ func valuesHTML(sri string, siteJS []byte, version string) string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06080D">
+<meta name="theme-color" content="#F7F4EC">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
 <title>Check your values.yaml - Stageproof</title>
 <meta name="description" content="Paste your values.yaml and see which of your settings a Helm chart upgrade changes, removes, or now requires. Runs in your browser.">
@@ -139,7 +139,7 @@ func valuesHTML(sri string, siteJS []byte, version string) string {
 <main id="main">
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">VALUES</span> Chart index</p>
+<p class="kicker">Values check</p>
 <h1>Check your values.yaml</h1>
 <p class="sec-lede">Pick a chart and the upgrade you plan, then paste your <code>values.yaml</code>. You see which of your settings the upgrade changes, removes, or now requires.</p>
 <p class="privacy-pill">Runs in your browser. Nothing is uploaded, and Helm does not run.</p>

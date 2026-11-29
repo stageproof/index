@@ -6,24 +6,24 @@
   var root = document.documentElement;
 
   try {
-    if (localStorage.getItem(THEME_KEY) === "light") root.setAttribute("data-theme", "light");
+    if (localStorage.getItem(THEME_KEY) === "dark") root.setAttribute("data-theme", "dark");
   } catch (e) {}
 
   function themeName() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function paintTheme(theme) {
-    if (theme === "light") root.setAttribute("data-theme", "light");
+    var dark = theme === "dark";
+    if (dark) root.setAttribute("data-theme", "dark");
     else root.removeAttribute("data-theme");
-    var light = theme === "light";
     var btn = document.getElementById("theme-toggle");
     if (btn) {
-      btn.setAttribute("aria-pressed", light ? "true" : "false");
-      btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", light ? "#F4F6F8" : "#06080D");
+    if (meta) meta.setAttribute("content", dark ? "#141311" : "#F7F4EC");
   }
 
   function wire() {
@@ -31,7 +31,7 @@
     var themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
-        var next = themeName() === "light" ? "dark" : "light";
+        var next = themeName() === "dark" ? "light" : "dark";
         try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         paintTheme(next);
       });
