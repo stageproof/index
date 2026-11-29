@@ -123,7 +123,7 @@ func footerHTML(version string) template.HTML {
 	var b strings.Builder
 	b.WriteString(`<footer class="footer">` + "\n" + `<div class="wrap">` + "\n" + `<div class="footer-top">` + "\n")
 	b.WriteString(`<div class="footer-brand">` + "\n" + brandLink())
-	b.WriteString("<p>Checks a Kubernetes upgrade before you merge it. Free and open source (Apache-2.0).</p>\n</div>\n")
+	b.WriteString("<p>Catches breaking Helm chart upgrades before they hit your cluster. Free and open source (Apache-2.0).</p>\n</div>\n")
 	b.WriteString(`<div class="footer-cols">` + "\n")
 	for _, group := range FooterNav() {
 		b.WriteString(`<div class="footer-col">` + "\n" + `<span class="footer-h">` + esc(group.Title) + "</span>\n")
