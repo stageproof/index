@@ -17,7 +17,7 @@ Catalog charts with no stored pair:
 - `twuni/docker-registry`: Get "https://helm.twun.io/index.yaml": dial tcp: lookup helm.twun.io on 127.0.0.53:53: no such host
 - `wso2/mysql`
 
-Upgrade pairs: 21859. Blocked: 1857. Not checked: 818. Passed: 19184.
+Upgrade pairs: 21935. Blocked: 1857. Not checked: 818. Passed: 19260.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -43,7 +43,7 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 
 - `v0.4.0`: 19366
 - `v0.5.1`: 1656
-- `v0.5.2`: 666
+- `v0.5.2`: 742
 - `v0.5.0`: 171
 
 ## Blocker rules
