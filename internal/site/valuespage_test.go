@@ -22,8 +22,8 @@ func TestValuesPageIsLocalAndHashed(t *testing.T) {
 	home := readPage(t, out, "index.html")
 	chartsPage := readPage(t, out, "charts/index.html")
 	css := readPage(t, out, "assets/site.css")
-	if !strings.Contains(css, "#06080D") {
-		t.Fatal("shared dark stylesheet missing")
+	if !strings.Contains(css, "#F7F4EC") || !strings.Contains(css, "#141311") {
+		t.Fatal("shared editorial stylesheet missing")
 	}
 	for name, html := range map[string]string{"values": page, "home": home, "charts": chartsPage} {
 		if !strings.Contains(html, "/assets/site.css") {

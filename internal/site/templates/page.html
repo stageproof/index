@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06080D">
+<meta name="theme-color" content="#F7F4EC">
 <title>{{.Title}}</title>
 {{if .Description}}<meta name="description" content="{{.Description}}">{{end}}
 {{if .NoIndex}}<meta name="robots" content="noindex">{{end}}
@@ -15,7 +15,7 @@
 {{if eq .Kind "home"}}
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">INDEX</span> Chart index</p>
+<p class="kicker">Chart index</p>
 <h1>Upgrade reports for {{.ChartCount}} Helm charts</h1>
 <p class="sec-lede">Every night Stageproof checks each new version of popular public Helm charts against the version before it. Open a chart to see whether an upgrade is blocked and why, then check your own <code>values.yaml</code> before you upgrade.</p>
 <div class="stat-row">
@@ -50,7 +50,7 @@
 {{else if eq .Kind "charts"}}
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">INDEX</span> Chart index</p>
+<p class="kicker">Chart index</p>
 <h1>All charts</h1>
 <p class="sec-lede">{{.ChartCount}} public Helm charts. Open one to see each upgrade Stageproof checked. Reports use each chart's default values, so check your own values before you upgrade.</p>
 </div>
@@ -81,7 +81,7 @@
 {{else if eq .Kind "chart"}}
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">CHART</span> <a href="{{href .ChartsPath}}">All charts</a></p>
+<p class="kicker"><a href="{{href .ChartsPath}}">All charts</a></p>
 <h1>{{.ID}}</h1>
 <p class="sec-lede">{{if .Latest}}Newest version <code>{{.Latest}}</code>. {{end}}{{.Pairs}} upgrades checked, {{.Blocked}} blocked. Reports use the chart's default values.</p>
 <div class="meta-links">
@@ -137,7 +137,7 @@
 {{else if eq .Kind "upgrade"}}
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">UPGRADE</span> <a href="{{.ChartHref}}">{{.ID}}</a></p>
+<p class="kicker"><a href="{{.ChartHref}}">{{.ID}}</a></p>
 <h1>{{.ChartName}} {{.From}} to {{.To}}</h1>
 <p class="verdict-line"><span class="verdict {{.VerdictClass}}">{{.Verdict}}</span> <span class="muted">with the chart's default values on Kubernetes {{.MinorText}}</span></p>
 </div>
@@ -196,7 +196,7 @@
 {{else if eq .Kind "api"}}
 <section class="sub-hero">
 <div class="wrap">
-<p class="kicker"><span class="kicker-num">API</span> Chart index</p>
+<p class="kicker">JSON API</p>
 <h1>JSON API</h1>
 <p class="sec-lede">Every report on this site is also a static JSON file. No key and no account. Every document uses chart defaults only, so a result here is not a verdict on your cluster.</p>
 </div>

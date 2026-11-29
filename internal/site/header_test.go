@@ -94,14 +94,14 @@ func TestEveryPageHasTheProductHeader(t *testing.T) {
 		if strings.Contains(html, "subnav") {
 			t.Fatalf("%s still has a second header row", page)
 		}
-		for _, need := range []string{`id="theme-toggle"`, `id="nav-toggle"`, `id="main"`, `class="sub-hero"`, sri, "/assets/fonts/space-grotesk-latin.woff2"} {
+		for _, need := range []string{`id="theme-toggle"`, `id="nav-toggle"`, `id="main"`, `class="sub-hero"`, sri, "/assets/fonts/newsreader-latin.woff2"} {
 			if !strings.Contains(html, need) {
 				t.Fatalf("%s is missing %s", page, need)
 			}
 		}
 	}
 	css := readPage(t, out, "assets/site.css")
-	for _, font := range []string{"inter-latin.woff2", "space-grotesk-latin.woff2", "jetbrains-mono-latin.woff2"} {
+	for _, font := range []string{"newsreader-latin.woff2", "newsreader-latin-italic.woff2", "ibm-plex-sans-latin.woff2", "ibm-plex-mono-latin-400.woff2", "ibm-plex-mono-latin-600.woff2"} {
 		if !strings.Contains(css, "fonts/"+font) {
 			t.Fatalf("site.css does not load %s", font)
 		}
@@ -113,8 +113,8 @@ func TestEveryPageHasTheProductHeader(t *testing.T) {
 	if !strings.Contains(readPage(t, out, "assets/fonts/LICENSE.txt"), "SIL OPEN FONT LICENSE") {
 		t.Fatal("font license missing")
 	}
-	if !strings.Contains(css, `[data-theme="light"]`) {
-		t.Fatal("light theme missing")
+	if !strings.Contains(css, `[data-theme="dark"]`) {
+		t.Fatal("dark theme missing")
 	}
 }
 

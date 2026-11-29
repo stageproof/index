@@ -77,16 +77,15 @@ func activeLabel(kind string) string {
 }
 
 const brandMark = `<svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<rect x="2" y="2" width="28" height="28" rx="7" fill="#0B0F17" stroke="#38BDF8" stroke-width="1.8"/>
-<path d="M8.5 11.5h15M8.5 16h9" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M18 21.5l2.6 2.6 4.9-5.3" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1.5" y="1.5" width="29" height="29" rx="4" fill="#141311" stroke="#2F2C27" stroke-width="1"/>
+<rect x="5.5" y="6" width="12.5" height="15" rx="1.5" stroke="#8C867B" stroke-width="1.8"/>
+<rect x="12" y="10" width="14.5" height="16" rx="1.5" fill="#F7F4EC"/>
+<path d="M15.6 18.3l2.6 2.6 4.9-5.4" stroke="#C8431D" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>`
 
-const themeToggle = `<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
-<span class="theme-toggle-thumb" aria-hidden="true">
-<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
-<svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-</span>
+const themeToggle = `<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
 </button>`
 
 func brandLink() string {
@@ -136,20 +135,20 @@ func footerHTML(version string) template.HTML {
 	b.WriteString("</div>\n</div>\n" + `<div class="footer-bottom">` + "\n")
 	b.WriteString("<span>© 2026 Stageproof · Apache-2.0</span>\n")
 	if version != "" {
-		b.WriteString(`<span class="status-pill"><span class="dot-live"></span>Reports made with ` + esc(version) + "</span>\n")
+		b.WriteString(`<span class="status-pill">Reports made with ` + esc(version) + "</span>\n")
 	}
 	b.WriteString("</div>\n</div>\n</footer>")
 	return template.HTML(b.String())
 }
 
 // headHTML loads the shared fonts, stylesheet, and theme script.
-// site.js runs before the body so a stored light theme paints first.
+// site.js runs before the body so a stored dark theme paints first.
 func headHTML(siteJS []byte) template.HTML {
 	esc := template.HTMLEscapeString
 	sum := sha512.Sum384(siteJS)
 	sri := "sha384-" + base64.StdEncoding.EncodeToString(sum[:])
 	var b strings.Builder
-	for _, font := range []string{"space-grotesk-latin", "inter-latin"} {
+	for _, font := range []string{"newsreader-latin", "ibm-plex-sans-latin"} {
 		b.WriteString(`<link rel="preload" href="` + esc(Href("/assets/fonts/"+font+".woff2")) + `" as="font" type="font/woff2" crossorigin>` + "\n")
 	}
 	b.WriteString(`<link rel="icon" href="` + esc(Href("/assets/favicon.svg")) + `" type="image/svg+xml">` + "\n")
