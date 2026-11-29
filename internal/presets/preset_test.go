@@ -9,8 +9,7 @@ import (
 	"github.com/stageproof/index/internal/charts"
 )
 
-// charts.yaml at index 9ecd6b33, unchanged since d787134. The published
-// stageproof/renovate-presets default.json is this exact document.
+// The published stageproof/renovate-presets default.json is this exact document.
 func TestChartsYAMLMatchesThePublishedPreset(t *testing.T) {
 	file, err := charts.Load("../../charts.yaml")
 	if err != nil {
@@ -21,7 +20,7 @@ func TestChartsYAMLMatchesThePublishedPreset(t *testing.T) {
 		t.Fatal(err)
 	}
 	sum := sha256.Sum256(got)
-	const want = "4e3c8759f44989f72d8b3aa21e6f7a31f7a0d7f897243c2c82f514f0c2718891"
+	const want = "b1ecfbd1d4554233b8e1c0b7155f99cf2270b05fa7c3bdeefb8e1e81de8473bd"
 	if hex.EncodeToString(sum[:]) != want {
 		t.Fatalf("charts.yaml preset hash is %s, want %s", hex.EncodeToString(sum[:]), want)
 	}

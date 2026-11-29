@@ -42,13 +42,6 @@ charts:
       stars: 432
       homepage: https://traefik.io/
       release_notes_url: ""
-    - id: k8s-dashboard/kubernetes-dashboard
-      repo: https://kubernetes.github.io/dashboard
-      repo_name: k8s-dashboard
-      chart: kubernetes-dashboard
-      stars: 365
-      homepage: https://github.com/kubernetes/dashboard
-      release_notes_url: ""
     - id: grafana/loki
       repo: https://grafana.github.io/helm-charts
       repo_name: grafana
@@ -258,13 +251,6 @@ charts:
       chart: authentik
       stars: 104
       homepage: https://goauthentik.io
-      release_notes_url: ""
-    - id: bitnami-labs/sealed-secrets
-      repo: https://bitnami-labs.github.io/sealed-secrets/
-      repo_name: bitnami-labs
-      chart: sealed-secrets
-      stars: 102
-      homepage: https://github.com/bitnami-labs/sealed-secrets
       release_notes_url: ""
     - id: kedacore/keda
       repo: https://kedacore.github.io/charts
@@ -567,13 +553,6 @@ charts:
       stars: 56
       homepage: https://github.com/prometheus/node_exporter/
       release_notes_url: ""
-    - id: minio/minio
-      repo: https://helm.min.io/
-      repo_name: minio
-      chart: minio
-      stars: 54
-      homepage: https://min.io
-      release_notes_url: ""
     - id: dandydev-charts/redis-ha
       repo: https://dandydeveloper.github.io/charts/
       repo_name: dandydev-charts
@@ -601,13 +580,6 @@ charts:
       chart: crossplane
       stars: 50
       homepage: https://crossplane.io
-      release_notes_url: ""
-    - id: twuni/docker-registry
-      repo: https://helm.twun.io
-      repo_name: twuni
-      chart: docker-registry
-      stars: 49
-      homepage: https://hub.docker.com/_/registry/
       release_notes_url: ""
     - id: codecentric/keycloak
       repo: https://codecentric.github.io/helm-charts
@@ -1967,13 +1939,6 @@ charts:
       stars: 13
       homepage: https://min.io
       release_notes_url: ""
-    - id: mysql-operator/mysql-operator
-      repo: https://mysql.github.io/mysql-operator/
-      repo_name: mysql-operator
-      chart: mysql-operator
-      stars: 13
-      homepage: ""
-      release_notes_url: ""
     - id: stevehipwell/plantuml
       repo: https://stevehipwell.github.io/helm-charts/
       repo_name: stevehipwell
@@ -2009,13 +1974,6 @@ charts:
       stars: 13
       homepage: https://verdaccio.org
       release_notes_url: ""
-    - id: wso2/mysql
-      repo: https://helm.wso2.com
-      repo_name: wso2
-      chart: mysql
-      stars: 13
-      homepage: https://www.mysql.com/
-      release_notes_url: ""
     - id: appscode/kubed
       repo: https://charts.appscode.com/stable/
       repo_name: appscode
@@ -2036,6 +1994,13 @@ charts:
       chart: tetragon
       stars: 12
       homepage: ""
+      release_notes_url: ""
+    - id: couchdb/couchdb
+      repo: https://apache.github.io/couchdb-helm/
+      repo_name: couchdb
+      chart: couchdb
+      stars: 12
+      homepage: https://couchdb.apache.org/
       release_notes_url: ""
     - id: datawire/ambassador
       repo: https://getambassador.io/
@@ -2058,6 +2023,20 @@ charts:
       stars: 12
       homepage: https://rbac-manager.docs.fairwinds.com
       release_notes_url: ""
+    - id: grafana/k6-operator
+      repo: https://grafana.github.io/helm-charts
+      repo_name: grafana
+      chart: k6-operator
+      stars: 12
+      homepage: https://k6.io
+      release_notes_url: ""
+    - id: groundhog2k/rabbitmq
+      repo: https://groundhog2k.github.io/helm-charts/
+      repo_name: groundhog2k
+      chart: rabbitmq
+      stars: 12
+      homepage: ""
+      release_notes_url: ""
     - id: hirosystems/stacks-blockchain
       repo: https://charts.hiro.so/hirosystems
       repo_name: hirosystems
@@ -2065,12 +2044,33 @@ charts:
       stars: 12
       homepage: https://github.com/stacks-network/stacks-blockchain
       release_notes_url: ""
+    - id: influxdata/telegraf
+      repo: https://helm.influxdata.com/
+      repo_name: influxdata
+      chart: telegraf
+      stars: 12
+      homepage: https://www.influxdata.com/time-series-platform/telegraf/
+      release_notes_url: ""
+    - id: kiali/kiali-server
+      repo: https://kiali.org/helm-charts
+      repo_name: kiali
+      chart: kiali-server
+      stars: 12
+      homepage: https://github.com/kiali/kiali
+      release_notes_url: ""
     - id: kong/ingress
       repo: https://charts.konghq.com
       repo_name: kong
       chart: ingress
       stars: 12
       homepage: https://konghq.com/
+      release_notes_url: ""
+    - id: kubevela/vela-core
+      repo: https://kubevela.github.io/charts
+      repo_name: kubevela
+      chart: vela-core
+      stars: 12
+      homepage: https://kubevela.io
       release_notes_url: ""
     - id: okteto/okteto
       repo: https://charts.okteto.com
