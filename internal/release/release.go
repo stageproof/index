@@ -20,11 +20,11 @@ import (
 
 const (
 	// Version is the Stageproof release every index report is built with.
-	Version = "v0.7.0"
-	// LinuxAMD64SHA256 is the checksum of stageproof_0.7.0_linux_amd64.tar.gz in that release.
-	LinuxAMD64SHA256 = "21a48acf9416a856243128818849afb76f8b52d8fd3451e946e40522b9560a66"
+	Version = "v0.8.0"
+	// LinuxAMD64SHA256 is the checksum of stageproof_0.8.0_linux_amd64.tar.gz in that release.
+	LinuxAMD64SHA256 = "480a2011e3644d47e3e3908a75994c91bd63ee864e04e4bcca2c279eee97fe2f"
 	// LinuxAMD64BinarySHA256 is the checksum of the stageproof binary inside that archive.
-	LinuxAMD64BinarySHA256 = "132dbdd9b8d26684760e472943a7c91bbcbdcf0282c55ec4f0fdab64b391bca2"
+	LinuxAMD64BinarySHA256 = "cfd0fe36497535422ffe3c3798a63170a93dd7420e2b5a4adbcd09a85400c83d"
 )
 
 // AssetURL is the GitHub release archive for this OS and architecture.
