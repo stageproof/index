@@ -198,7 +198,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. DaemonSet/stageproof-check/longhorn-manager.template.spec.containers[0] longhorn-manager container moves from docker.io/longhornio/longhorn-manager:v1.12.2 to docker.io/longhornio/longhorn-manager:v1.13.0. DaemonSet/stageproof-check/longhorn-manager.template.spec.containers[1] pre-pull-share-manager-image container moves from docker.io/longhornio/longhorn-share-manager:v1.12.2 to docker.io/longhornio/longhorn-share-manager:v1.13.0. Deployment/stageproof-check/longhorn-ui.template.spec.containers[0] longhorn-ui container moves from docker.io/longhornio/longhorn-ui:v1.12.2 to docker.io/longhornio/longhorn-ui:v1.13.0.",
+          "message": "8 container images changed. 6 references across 5 workloads move from docker.io/longhornio/longhorn-manager:v1.12.2 to docker.io/longhornio/longhorn-manager:v1.13.0 (DaemonSet/stageproof-check/longhorn-manager, Deployment/stageproof-check/longhorn-driver-deployer, Job/stageproof-check/longhorn-post-upgrade, Job/stageproof-check/longhorn-pre-upgrade, Job/stageproof-check/longhorn-uninstall). DaemonSet/stageproof-check/longhorn-manager.template.spec.containers[1] pre-pull-share-manager-image container moves from docker.io/longhornio/longhorn-share-manager:v1.12.2 to docker.io/longhornio/longhorn-share-manager:v1.13.0. Deployment/stageproof-check/longhorn-ui.template.spec.containers[0] longhorn-ui container moves from docker.io/longhornio/longhorn-ui:v1.12.2 to docker.io/longhornio/longhorn-ui:v1.13.0.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -219,6 +219,6 @@
   "reproduce_command": "stageproof check --repo https://charts.longhorn.io --chart longhorn --from 1.12.2 --to 1.13.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "e57f010d2a8bcf0da5b8b03ffecf49c5bc35ddc2663588ce8f22b7567b6133ed"
 }

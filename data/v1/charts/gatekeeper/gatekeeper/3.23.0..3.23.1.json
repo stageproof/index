@@ -80,7 +80,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. Deployment/stageproof-check/gatekeeper-audit.template.spec.containers[0] manager container moves from openpolicyagent/gatekeeper:v3.23.0 to openpolicyagent/gatekeeper:v3.23.1. Job/stageproof-check/gatekeeper-update-crds-hook.template.spec.containers[0] crds-upgrade container moves from openpolicyagent/gatekeeper-crds:v3.23.0 to openpolicyagent/gatekeeper-crds:v3.23.1.",
+          "message": "4 container images changed. 2 workloads move from openpolicyagent/gatekeeper:v3.23.0 to openpolicyagent/gatekeeper:v3.23.1 (Deployment/stageproof-check/gatekeeper-audit, Deployment/stageproof-check/gatekeeper-controller-manager). 2 workloads move from openpolicyagent/gatekeeper-crds:v3.23.0 to openpolicyagent/gatekeeper-crds:v3.23.1 (Job/stageproof-check/gatekeeper-update-crds-hook, Job/stageproof-check/gatekeeper-update-namespace-label).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -107,6 +107,6 @@
   "reproduce_command": "stageproof check --repo https://open-policy-agent.github.io/gatekeeper/charts --chart gatekeeper --from 3.23.0 --to 3.23.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "a944e64fa3587325b6dde41cd9f4480ee6767ef78346864b5d17469b522a1e55"
 }

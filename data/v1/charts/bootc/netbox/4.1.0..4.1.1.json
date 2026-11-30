@@ -82,7 +82,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. CronJob/default/stageproof-rel-netbox-housekeeping.jobTemplate.spec.template.spec.containers[0] netbox-housekeeping container moves from netboxcommunity/netbox:v3.2.6 to netboxcommunity/netbox:v3.2.8.",
+          "message": "3 container images changed. 3 workloads move from netboxcommunity/netbox:v3.2.6 to netboxcommunity/netbox:v3.2.8 (CronJob/default/stageproof-rel-netbox-housekeeping, Deployment/default/stageproof-rel-netbox, Deployment/default/stageproof-rel-netbox-worker).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -97,6 +97,6 @@
   "reproduce_command": "stageproof check --repo https://charts.boo.tc --chart netbox --from 4.1.0 --to 4.1.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "b0993bdda911cf003a50877258307ce8c9aa480970722bf1f7256a740cf16903"
 }

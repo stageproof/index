@@ -70,7 +70,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. ConfigMap/default/mariadb-operator-env ghcr.io/mariadb-operator/mariadb-operator image moves from ghcr.io/mariadb-operator/mariadb-operator:26.10.1 to ghcr.io/mariadb-operator/mariadb-operator:26.10.2.",
+          "message": "4 container images changed. 4 workloads move from ghcr.io/mariadb-operator/mariadb-operator:26.10.1 to ghcr.io/mariadb-operator/mariadb-operator:26.10.2 (ConfigMap/default/mariadb-operator-env, Deployment/default/stageproof-rel-mariadb-operator, Deployment/default/stageproof-rel-mariadb-operator-cert-controller, Deployment/default/stageproof-rel-mariadb-operator-webhook).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -91,6 +91,6 @@
   "reproduce_command": "stageproof check --repo https://helm.mariadb.com/mariadb-operator --chart mariadb-operator --from 26.10.1 --to 26.10.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "db364a229041e55bcd58e79dbdc723a8ff33e2a512c47551d1502cd7b0c75e07"
 }

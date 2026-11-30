@@ -86,7 +86,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. DaemonSet/stageproof-check/stageproof-rel-secrets-store-csi-driver.template.spec.containers[1] secrets-store container moves from registry.k8s.io/csi-secrets-store/driver:v1.6.1 to registry.k8s.io/csi-secrets-store/driver:v1.6.2. Job/stageproof-check/secrets-store-csi-driver-keep-crds.template.spec.containers[0] crds-keep container moves from registry.k8s.io/csi-secrets-store/driver-crds:v1.6.1 to registry.k8s.io/csi-secrets-store/driver-crds:v1.6.2.",
+          "message": "3 container images changed. DaemonSet/stageproof-check/stageproof-rel-secrets-store-csi-driver.template.spec.containers[1] secrets-store container moves from registry.k8s.io/csi-secrets-store/driver:v1.6.1 to registry.k8s.io/csi-secrets-store/driver:v1.6.2. 2 workloads move from registry.k8s.io/csi-secrets-store/driver-crds:v1.6.1 to registry.k8s.io/csi-secrets-store/driver-crds:v1.6.2 (Job/stageproof-check/secrets-store-csi-driver-keep-crds, Job/stageproof-check/secrets-store-csi-driver-upgrade-crds).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -107,6 +107,6 @@
   "reproduce_command": "stageproof check --repo https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts --chart secrets-store-csi-driver --from 1.6.1 --to 1.6.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "edd883f72bc915ca37c0cf0ca303de47ec15a13b281dd80282a2be271d322738"
 }

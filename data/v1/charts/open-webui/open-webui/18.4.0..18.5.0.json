@@ -64,7 +64,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. StatefulSet/stageproof-check/stageproof-rel-open-webui.template.spec.containers[0] open-webui container moves from ghcr.io/open-webui/open-webui:0.13.4 to ghcr.io/open-webui/open-webui:0.13.5.",
+          "message": "2 container images changed. 2 references in StatefulSet/stageproof-check/stageproof-rel-open-webui move from ghcr.io/open-webui/open-webui:0.13.4 to ghcr.io/open-webui/open-webui:0.13.5.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -79,6 +79,6 @@
   "reproduce_command": "stageproof check --repo https://helm.openwebui.com --chart open-webui --from 18.4.0 --to 18.5.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "20f797d3daa89081aa96a8aea7bdf893029d6ec121e5b0af9d6c33a0e3385d53"
 }

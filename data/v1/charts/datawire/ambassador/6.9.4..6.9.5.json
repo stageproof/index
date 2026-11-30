@@ -72,7 +72,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-ambassador-agent.template.spec.containers[0] agent container moves from docker.io/datawire/aes:1.14.3 to docker.io/datawire/aes:1.14.4.",
+          "message": "2 container images changed. 2 workloads move from docker.io/datawire/aes:1.14.3 to docker.io/datawire/aes:1.14.4 (Deployment/stageproof-check/stageproof-rel-ambassador, Deployment/stageproof-check/stageproof-rel-ambassador-agent).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -213,6 +213,6 @@
   "reproduce_command": "stageproof check --repo https://getambassador.io/ --chart ambassador --from 6.9.4 --to 6.9.5 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "1257e1fcb14ae658e62b9e4faeaaffb55a2a47098bdeb0d16573897f7b4a6d05"
 }

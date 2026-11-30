@@ -124,7 +124,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "5 container images changed. DaemonSet/default/continuous-image-puller.template.spec.initContainers[0] image-pull-metadata-block container moves from quay.io/jupyterhub/k8s-network-tools:4.4.4 to quay.io/jupyterhub/k8s-network-tools:4.4.5. DaemonSet/default/continuous-image-puller.template.spec.initContainers[1] image-pull-singleuser container moves from quay.io/jupyterhub/k8s-singleuser-sample:4.4.4 to quay.io/jupyterhub/k8s-singleuser-sample:4.4.5. Deployment/default/hub.template.spec.containers[0] hub container moves from quay.io/jupyterhub/k8s-hub:4.4.4 to quay.io/jupyterhub/k8s-hub:4.4.5. Deployment/default/proxy.template.spec.containers[0] chp container moves from quay.io/jupyterhub/configurable-http-proxy:5.2.0 to quay.io/jupyterhub/configurable-http-proxy:5.4.0. Job/default/hook-image-awaiter.template.spec.containers[0] hook-image-awaiter container moves from quay.io/jupyterhub/k8s-image-awaiter:4.4.4 to quay.io/jupyterhub/k8s-image-awaiter:4.4.5.",
+          "message": "7 container images changed. 2 workloads move from quay.io/jupyterhub/k8s-network-tools:4.4.4 to quay.io/jupyterhub/k8s-network-tools:4.4.5 (DaemonSet/default/continuous-image-puller, DaemonSet/default/hook-image-puller). 2 workloads move from quay.io/jupyterhub/k8s-singleuser-sample:4.4.4 to quay.io/jupyterhub/k8s-singleuser-sample:4.4.5 (DaemonSet/default/continuous-image-puller, DaemonSet/default/hook-image-puller). Deployment/default/hub.template.spec.containers[0] hub container moves from quay.io/jupyterhub/k8s-hub:4.4.4 to quay.io/jupyterhub/k8s-hub:4.4.5. Deployment/default/proxy.template.spec.containers[0] chp container moves from quay.io/jupyterhub/configurable-http-proxy:5.2.0 to quay.io/jupyterhub/configurable-http-proxy:5.4.0. Job/default/hook-image-awaiter.template.spec.containers[0] hook-image-awaiter container moves from quay.io/jupyterhub/k8s-image-awaiter:4.4.4 to quay.io/jupyterhub/k8s-image-awaiter:4.4.5.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -139,6 +139,6 @@
   "reproduce_command": "stageproof check --repo https://jupyterhub.github.io/helm-chart/ --chart jupyterhub --from 4.4.4 --to 4.4.5 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "27ad182c708244537f425a7ec3354d1a098776e7acd96b7f0d9a4d38f0cda415"
 }

@@ -64,7 +64,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Pod/stageproof-check/stageproof-rel-openbao-server-test.containers[0] stageproof-rel-server-test container moves from quay.io/openbao/openbao:2.7.2 to quay.io/openbao/openbao:2.7.3.",
+          "message": "2 container images changed. 2 workloads move from quay.io/openbao/openbao:2.7.2 to quay.io/openbao/openbao:2.7.3 (Pod/stageproof-check/stageproof-rel-openbao-server-test, StatefulSet/stageproof-check/stageproof-rel-openbao).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -85,6 +85,6 @@
   "reproduce_command": "stageproof check --repo https://openbao.github.io/openbao-helm --chart openbao --from 0.30.7 --to 0.30.8 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "a1a202d6300de36b3be9d924d52ba7dd24c6a1c7cd5b660b9bbda975f725f02b"
 }

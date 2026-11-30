@@ -126,7 +126,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. DaemonSet/default/stageproof-rel-metricbeat.template.spec.containers[0] metricbeat container moves from docker.elastic.co/beats/metricbeat:7.17.3 to docker.elastic.co/beats/metricbeat:8.5.1.",
+          "message": "2 container images changed. 2 workloads move from docker.elastic.co/beats/metricbeat:7.17.3 to docker.elastic.co/beats/metricbeat:8.5.1 (DaemonSet/default/stageproof-rel-metricbeat, Deployment/default/stageproof-rel-metricbeat-metrics).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -141,6 +141,6 @@
   "reproduce_command": "stageproof check --repo https://helm.elastic.co --chart metricbeat --from 7.17.3 --to 8.5.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "b19a8af7f34e7bd9eeaea9c425cf1272efe2edac0f073e1cd42690be6dd463ad"
 }

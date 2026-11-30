@@ -88,7 +88,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. Deployment/default/stageproof-rel-rancher.template.spec.containers[0] rancher container moves from rancher/rancher:v2.15.2 to rancher/rancher:v2.15.3. Job/stageproof-check/stageproof-rel-rancher-post-delete.template.spec.containers[0] rancher-post-delete container moves from rancher/shell:v0.8.2 to rancher/shell:v0.8.3.",
+          "message": "3 container images changed. Deployment/default/stageproof-rel-rancher.template.spec.containers[0] rancher container moves from rancher/rancher:v2.15.2 to rancher/rancher:v2.15.3. 2 workloads move from rancher/shell:v0.8.2 to rancher/shell:v0.8.3 (Job/stageproof-check/stageproof-rel-rancher-post-delete, Job/stageproof-check/stageproof-rel-rancher-pre-upgrade).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -116,6 +116,6 @@
   "reproduce_command": "stageproof check --repo https://releases.rancher.com/server-charts/stable --chart rancher --from 2.15.2 --to 2.15.3 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "343888c66421a9f5666b562cdfeca751d63da994edbe7b1b36752f8ffcf5ecd4"
 }

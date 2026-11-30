@@ -81,14 +81,14 @@
         {
           "detail": "A private image and a missing image can both look like this. This is not proof that the tag is missing.",
           "message": "Image `quay.io/minio/mc:RELEASE.2024-11-21T17-21-54Z` could not be checked. The registry refused the request.",
-          "resource": "quay.io/minio/mc:RELEASE.2024-11-21T17-21-54Z",
+          "resource": "Job/default/stageproof-rel-minio-post-job.template.spec.containers[0] minio-make-user",
           "rule_id": "supply.image.unverifiable",
           "severity": "info"
         },
         {
           "detail": "A private image and a missing image can both look like this. This is not proof that the tag is missing.",
           "message": "Image `quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z` could not be checked. The registry refused the request.",
-          "resource": "quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z",
+          "resource": "StatefulSet/default/stageproof-rel-minio.template.spec.containers[0] minio",
           "rule_id": "supply.image.unverifiable",
           "severity": "info"
         }
@@ -103,6 +103,6 @@
   "reproduce_command": "stageproof check --repo https://charts.min.io --chart minio --from 5.3.0 --to 5.4.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "25fa2740480d1ebc9e64340854a6c42d3a7bc39c2a77378da91b21f144faa9af"
 }

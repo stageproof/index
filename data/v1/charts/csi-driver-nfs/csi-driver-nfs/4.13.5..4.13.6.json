@@ -72,7 +72,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. DaemonSet/stageproof-check/csi-nfs-node.template.spec.containers[2] nfs container moves from registry.k8s.io/sig-storage/nfsplugin:v4.13.5 to registry.k8s.io/sig-storage/nfsplugin:v4.13.6.",
+          "message": "2 container images changed. 2 workloads move from registry.k8s.io/sig-storage/nfsplugin:v4.13.5 to registry.k8s.io/sig-storage/nfsplugin:v4.13.6 (DaemonSet/stageproof-check/csi-nfs-node, Deployment/stageproof-check/csi-nfs-controller).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -87,6 +87,6 @@
   "reproduce_command": "stageproof check --repo https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts --chart csi-driver-nfs --from 4.13.5 --to 4.13.6 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "4b471fb134bfea4fcaa3dc3342a67acd646431b746c673c978327353db5d22da"
 }

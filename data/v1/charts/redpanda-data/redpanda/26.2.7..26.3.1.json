@@ -72,14 +72,14 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. Deployment/stageproof-check/stageproof-rel-console.template.spec.containers[0] console container moves from docker.redpanda.com/redpandadata/console:v3.14.0 to docker.redpanda.com/redpandadata/console:v3.15.0. Job/stageproof-check/stageproof-rel-configuration.template.spec.containers[0] post-install container moves from docker.redpanda.com/redpandadata/redpanda-operator:v26.2.7 to docker.redpanda.com/redpandadata/redpanda-operator:v26.3.1. StatefulSet/stageproof-check/stageproof-rel.template.spec.containers[0] redpanda container moves from docker.redpanda.com/redpandadata/redpanda:v26.2.7 to docker.redpanda.com/redpandadata/redpanda:v26.3.1.",
+          "message": "8 container images changed. Deployment/stageproof-check/stageproof-rel-console.template.spec.containers[0] console container moves from docker.redpanda.com/redpandadata/console:v3.14.0 to docker.redpanda.com/redpandadata/console:v3.15.0. 4 references across 2 workloads move from docker.redpanda.com/redpandadata/redpanda-operator:v26.2.7 to docker.redpanda.com/redpandadata/redpanda-operator:v26.3.1 (Job/stageproof-check/stageproof-rel-configuration, StatefulSet/stageproof-check/stageproof-rel). 3 references in StatefulSet/stageproof-check/stageproof-rel move from docker.redpanda.com/redpandadata/redpanda:v26.2.7 to docker.redpanda.com/redpandadata/redpanda:v26.3.1.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
         {
           "detail": "The request timed out, or the registry returned a rate limit or a server error. This is not proof that the tag is missing.",
           "message": "Image `docker.redpanda.com/redpandadata/console:v3.15.0` could not be checked. The registry did not answer.",
-          "resource": "docker.redpanda.com/redpandadata/console:v3.15.0",
+          "resource": "Deployment/stageproof-check/stageproof-rel-console.template.spec.containers[0] console",
           "rule_id": "supply.registry_unreachable",
           "severity": "info"
         },
@@ -156,6 +156,6 @@
   "reproduce_command": "stageproof check --repo https://charts.redpanda.com --chart redpanda --from 26.2.7 --to 26.3.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "a5adc556345e337668a9a925f07605db24b45fcf64df6a852e4fe95ce147eebe"
 }

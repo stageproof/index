@@ -64,7 +64,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. Deployment/default/stageproof-rel-guacamole-guacamole.template.spec.containers[0] guacamole container moves from guacamole/guacamole:1.5.5 to guacamole/guacamole:1.6.0. Deployment/default/stageproof-rel-guacamole-guacd.template.spec.containers[0] guacamole container moves from guacamole/guacd:1.5.5 to guacamole/guacd:1.6.0.",
+          "message": "3 container images changed. 2 references in Deployment/default/stageproof-rel-guacamole-guacamole move from guacamole/guacamole:1.5.5 to guacamole/guacamole:1.6.0. Deployment/default/stageproof-rel-guacamole-guacd.template.spec.containers[0] guacamole container moves from guacamole/guacd:1.5.5 to guacamole/guacd:1.6.0.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -79,6 +79,6 @@
   "reproduce_command": "stageproof check --repo https://charts.beryju.org --chart guacamole --from 1.4.1 --to 1.4.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "4d72d6bc78a282cc333fc79ae38c28f23f9dd53a04131dd89406df5c9b489766"
 }

@@ -94,7 +94,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-argocd-applicationset-controller.template.spec.containers[0] applicationset-controller container moves from quay.io/argoproj/argocd:v2.10.6 to quay.io/argoproj/argocd:v2.10.7.",
+          "message": "7 container images changed. 7 references across 6 workloads move from quay.io/argoproj/argocd:v2.10.6 to quay.io/argoproj/argocd:v2.10.7 (Deployment/stageproof-check/stageproof-rel-argocd-applicationset-controller, Deployment/stageproof-check/stageproof-rel-argocd-dex-server, Deployment/stageproof-check/stageproof-rel-argocd-notifications-controller, Deployment/stageproof-check/stageproof-rel-argocd-repo-server, Deployment/stageproof-check/stageproof-rel-argocd-server, StatefulSet/stageproof-check/stageproof-rel-argocd-application-controller).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -129,6 +129,6 @@
   "reproduce_command": "stageproof check --repo oci://ghcr.io/argoproj/argo-helm --chart argo-cd --from 6.7.11 --to 6.7.12 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "8ec80ecac77d0c0c90ea9a554f5fe0ee0d03a5fbab53b1446281b7c5022c5384"
 }

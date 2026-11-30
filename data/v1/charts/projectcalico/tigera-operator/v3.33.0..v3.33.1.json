@@ -72,7 +72,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/tigera-operator.template.spec.containers[0] tigera-operator container moves from quay.io/tigera/operator:v1.44.0 to quay.io/tigera/operator:v1.44.1.",
+          "message": "2 container images changed. 2 workloads move from quay.io/tigera/operator:v1.44.0 to quay.io/tigera/operator:v1.44.1 (Deployment/stageproof-check/tigera-operator, Job/stageproof-check/tigera-operator-uninstall).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -111,6 +111,6 @@
   "reproduce_command": "stageproof check --repo https://docs.projectcalico.org/charts/ --chart tigera-operator --from v3.33.0 --to v3.33.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "cf1f816efc484fbe0a21a54718e92f0375dd8593ae97567a51730ac759f90828"
 }

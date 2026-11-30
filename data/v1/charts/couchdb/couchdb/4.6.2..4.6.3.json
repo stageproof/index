@@ -23,6 +23,6 @@
   "reproduce_command": "stageproof check --repo https://apache.github.io/couchdb-helm/ --chart couchdb --from 4.6.2 --to 4.6.3 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "33a028ac76293c039d382d507800f4510dc1a3ad8050f1d43f2e61b2e7138864"
 }

@@ -89,6 +89,6 @@
   "reproduce_command": "stageproof check --repo https://kiali.org/helm-charts --chart kiali-server --from 2.34.1 --to 2.35.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "688b95f4c5ab01d4338852a10f6d6dfbf58a07b65e32bbfa1d5cdb310ba2f199"
 }

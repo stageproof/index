@@ -60,7 +60,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-terraform-sync-workspace.template.spec.containers[0] terraform-sync-workspace container moves from hashicorp/terraform-k8s:1.1.1 to hashicorp/terraform-k8s:1.1.2.",
+          "message": "2 container images changed. 2 workloads move from hashicorp/terraform-k8s:1.1.1 to hashicorp/terraform-k8s:1.1.2 (Deployment/stageproof-check/stageproof-rel-terraform-sync-workspace, Pod/default/stageproof-rel-terraform-test).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -81,6 +81,6 @@
   "reproduce_command": "stageproof check --repo https://helm.releases.hashicorp.com --chart terraform --from 1.1.1 --to 1.1.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "9115fecf667f3d41a5a1c5833de948ef699321a6165be7bebe4976a7279702d5"
 }

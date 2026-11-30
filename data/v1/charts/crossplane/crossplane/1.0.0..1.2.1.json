@@ -167,7 +167,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/default/crossplane-rbac-manager.template.spec.containers[0] crossplane container moves from crossplane/crossplane:v1.0.0 to crossplane/crossplane:v1.2.1.",
+          "message": "2 container images changed. 2 workloads move from crossplane/crossplane:v1.0.0 to crossplane/crossplane:v1.2.1 (Deployment/default/crossplane, Deployment/default/crossplane-rbac-manager).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -188,6 +188,6 @@
   "reproduce_command": "stageproof check --repo https://charts.crossplane.io/master/ --chart crossplane --from 1.0.0 --to 1.2.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "3b95609aa0c4185e4e7900ba2cfdd7d9b84c612a315d6722831379e25d6e8193"
 }

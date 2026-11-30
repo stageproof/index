@@ -58,7 +58,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. StatefulSet/default/opensearch-cluster-master.template.spec.containers[0] opensearch container moves from opensearchproject/opensearch:3.10.0 to opensearchproject/opensearch:3.10.1.",
+          "message": "2 container images changed. 2 references in StatefulSet/default/opensearch-cluster-master move from opensearchproject/opensearch:3.10.0 to opensearchproject/opensearch:3.10.1.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -73,6 +73,6 @@
   "reproduce_command": "stageproof check --repo https://opensearch-project.github.io/helm-charts --chart opensearch --from 3.10.0 --to 3.11.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "ea0330deb142151c9a6378edb2e63bfdbc351b01fc62ac6d0fd1bdb2ddb9fb5d"
 }

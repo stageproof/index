@@ -111,7 +111,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "4 container images changed. Deployment/stageproof-check/stageproof-rel-cost-analyzer.template.spec.containers[0] cost-model container moves from gcr.io/kubecost1/cost-model:prod-2.9.6 to icr.io/kubecost/cost-model:2.9.7. Deployment/stageproof-check/stageproof-rel-cost-analyzer.template.spec.containers[1] cost-analyzer-frontend container moves from gcr.io/kubecost1/frontend:prod-2.9.6 to icr.io/kubecost/frontend:2.9.7. Deployment/stageproof-check/stageproof-rel-finopsagent.template.spec.containers[0] finops-agent container moves from icr.io/ibm-finops/agent:v1.0.8 to icr.io/ibm-finops/agent:v1.0.20. Deployment/stageproof-check/stageproof-rel-forecasting.template.spec.containers[0] forecasting container moves from gcr.io/kubecost1/kubecost-modeling:v0.1.34 to icr.io/kubecost/modeling:v0.1.34.",
+          "message": "6 container images changed. 3 references in Deployment/stageproof-check/stageproof-rel-cost-analyzer move from gcr.io/kubecost1/cost-model:prod-2.9.6 to icr.io/kubecost/cost-model:2.9.7. Deployment/stageproof-check/stageproof-rel-cost-analyzer.template.spec.containers[1] cost-analyzer-frontend container moves from gcr.io/kubecost1/frontend:prod-2.9.6 to icr.io/kubecost/frontend:2.9.7. Deployment/stageproof-check/stageproof-rel-finopsagent.template.spec.containers[0] finops-agent container moves from icr.io/ibm-finops/agent:v1.0.8 to icr.io/ibm-finops/agent:v1.0.20. Deployment/stageproof-check/stageproof-rel-forecasting.template.spec.containers[0] forecasting container moves from gcr.io/kubecost1/kubecost-modeling:v0.1.34 to icr.io/kubecost/modeling:v0.1.34.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -153,6 +153,6 @@
   "reproduce_command": "stageproof check --repo https://kubecost.github.io/cost-analyzer --chart cost-analyzer --from 2.9.6 --to 2.9.7 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "1eac106c4e2739ca832432a9413a6edd74a85f3981a85beca2328ac584f3b36c"
 }

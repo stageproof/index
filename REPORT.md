@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 22087. Blocked: 1857. Not checked: 837. Passed: 19393.
+Upgrade pairs: 22485. Blocked: 1886. Not checked: 848. Passed: 19751.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -26,15 +26,16 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 | Cause | Pairs |
 |---|---:|
 | only a removed API | 647 |
-| only a chart-defaults render problem | 167 |
-| an upgrade hazard | 935 |
+| only a chart-defaults render problem | 181 |
+| an upgrade hazard | 950 |
 | more than one of those | 108 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
 - `v0.5.1`: 1656
-- `v0.5.2`: 894
+- `v0.6.1`: 675
+- `v0.5.2`: 617
 - `v0.5.0`: 171
 
 ## Blocker rules
@@ -44,11 +45,11 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `crd.not_upgraded_by_helm` | 378 | 1406 |
-| `k8s.apply.immutable_field` | 337 | 423 |
+| `crd.not_upgraded_by_helm` | 383 | 1411 |
+| `k8s.apply.immutable_field` | 347 | 433 |
 | `supply.image.not_found` | 258 | 400 |
+| `helm.template.render_failed` | 122 | 122 |
 | `k8s.upgrade.immutable_selector_changed` | 115 | 174 |
-| `helm.template.render_failed` | 108 | 108 |
 | `k8s.apply.invalid` | 93 | 396 |
 | `impact.delete.crd` | 61 | 351 |
 | `helm.values.new_required_unset` | 34 | 42 |
@@ -101,16 +102,6 @@ Image `docker.io/bitnami/postgresql:11.14.0-debian-10-r22` was not found.
 stageproof check --repo https://SonarSource.github.io/helm-chart-sonarqube --chart sonarqube --from 2025.1.8 --to 2025.2.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
-### `k8s.upgrade.immutable_selector_changed`
-
-`jfrog/artifactory` 107.104.17 to 107.111.4, report `v0.5.1`.
-
-Immutable `spec.selector.matchLabels` changed from map[app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:postgresql role:primary] to map[app.kubernetes.io/component:primary app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:postgresql]. An in-place `helm upgrade` will fail.
-
-```
-stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
-```
-
 ### `helm.template.render_failed`
 
 `sonarqube/sonarqube` 10.8.1 to 2025.1.0, report `v0.4.0`.
@@ -119,6 +110,16 @@ Candidate chart (`--to`) failed `helm template` rendering.
 
 ```
 stageproof check --repo https://SonarSource.github.io/helm-chart-sonarqube --chart sonarqube --from 10.8.1 --to 2025.1.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
+```
+
+### `k8s.upgrade.immutable_selector_changed`
+
+`jfrog/artifactory` 107.104.17 to 107.111.4, report `v0.5.1`.
+
+Immutable `spec.selector.matchLabels` changed from map[app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:postgresql role:primary] to map[app.kubernetes.io/component:primary app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:postgresql]. An in-place `helm upgrade` will fail.
+
+```
+stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `k8s.apply.invalid`

@@ -144,14 +144,14 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "4 container images changed. Deployment/default/stageproof-rel-db-migrations.template.spec.containers[0] db-migrations container moves from apache/airflow:2.6.3-python3.9 to apache/airflow:2.8.4-python3.9. Deployment/default/stageproof-rel-pgbouncer.template.spec.containers[0] pgbouncer container moves from ghcr.io/airflow-helm/pgbouncer:1.18.0-patch.1 to ghcr.io/airflow-helm/pgbouncer:1.22.1-patch.0. StatefulSet/default/stageproof-rel-postgresql.template.spec.containers[0] stageproof-rel-postgresql container moves from ghcr.io/airflow-helm/postgresql-bitnami:11.16-patch.0 to ghcr.io/airflow-helm/postgresql-bitnami:11.22-patch.0. StatefulSet/default/stageproof-rel-redis-master.template.spec.containers[0] stageproof-rel-redis container moves from docker.io/bitnami/redis:5.0.14-debian-10-r173 to docker.io/bitnami/redis:6.2.14-debian-12-r17.",
+          "message": "25 container images changed. 22 references across 7 workloads move from apache/airflow:2.6.3-python3.9 to apache/airflow:2.8.4-python3.9 (Deployment/default/stageproof-rel-db-migrations, Deployment/default/stageproof-rel-flower, Deployment/default/stageproof-rel-scheduler, Deployment/default/stageproof-rel-sync-users, Deployment/default/stageproof-rel-triggerer, Deployment/default/stageproof-rel-web, StatefulSet/default/stageproof-rel-worker). Deployment/default/stageproof-rel-pgbouncer.template.spec.containers[0] pgbouncer container moves from ghcr.io/airflow-helm/pgbouncer:1.18.0-patch.1 to ghcr.io/airflow-helm/pgbouncer:1.22.1-patch.0. StatefulSet/default/stageproof-rel-postgresql.template.spec.containers[0] stageproof-rel-postgresql container moves from ghcr.io/airflow-helm/postgresql-bitnami:11.16-patch.0 to ghcr.io/airflow-helm/postgresql-bitnami:11.22-patch.0. StatefulSet/default/stageproof-rel-redis-master.template.spec.containers[0] stageproof-rel-redis container moves from docker.io/bitnami/redis:5.0.14-debian-10-r173 to docker.io/bitnami/redis:6.2.14-debian-12-r17.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
         {
           "detail": "The registry answered that this tag or digest is not there.",
           "message": "Image `docker.io/bitnami/redis:6.2.14-debian-12-r17` was not found.",
-          "resource": "docker.io/bitnami/redis:6.2.14-debian-12-r17",
+          "resource": "StatefulSet/default/stageproof-rel-redis-master.template.spec.containers[0] stageproof-rel-redis",
           "rule_id": "supply.image.not_found",
           "severity": "blocker"
         }
@@ -166,6 +166,6 @@
   "reproduce_command": "stageproof check --repo https://airflow-helm.github.io/charts --chart airflow --from 8.8.0 --to 8.9.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "f2a4c74727b084502a43b237333cb173b25aab722fe35d41b31c9d3871373103"
 }

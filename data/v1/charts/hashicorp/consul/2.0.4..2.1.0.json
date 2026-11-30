@@ -127,7 +127,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. Deployment/stageproof-check/stageproof-rel-consul-connect-injector.template.spec.containers[0] sidecar-injector container moves from hashicorp/consul-k8s-control-plane:2.0.4 to hashicorp/consul-k8s-control-plane:2.1.0. Deployment/stageproof-check/stageproof-rel-consul-connect-injector hashicorp/consul image moves from hashicorp/consul:2.0.4 to hashicorp/consul:2.1.0. Deployment/stageproof-check/stageproof-rel-consul-connect-injector hashicorp/consul-dataplane image moves from hashicorp/consul-dataplane:2.0.4 to hashicorp/consul-dataplane:2.1.0.",
+          "message": "10 container images changed. 6 workloads move from hashicorp/consul-k8s-control-plane:2.0.4 to hashicorp/consul-k8s-control-plane:2.1.0 (Deployment/stageproof-check/stageproof-rel-consul-connect-injector, Deployment/stageproof-check/stageproof-rel-consul-webhook-cert-manager, Job/stageproof-check/stageproof-rel-consul-gateway-cleanup, Job/stageproof-check/stageproof-rel-consul-gateway-cleanup-custom, Job/stageproof-check/stageproof-rel-consul-gateway-resources, StatefulSet/stageproof-check/stageproof-rel-consul-server). 3 workloads move from hashicorp/consul:2.0.4 to hashicorp/consul:2.1.0 (Deployment/stageproof-check/stageproof-rel-consul-connect-injector, Pod/stageproof-check/stageproof-rel-consul-test, StatefulSet/stageproof-check/stageproof-rel-consul-server). Deployment/stageproof-check/stageproof-rel-consul-connect-injector hashicorp/consul-dataplane image moves from hashicorp/consul-dataplane:2.0.4 to hashicorp/consul-dataplane:2.1.0.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -168,6 +168,6 @@
   "reproduce_command": "stageproof check --repo https://helm.releases.hashicorp.com --chart consul --from 2.0.4 --to 2.1.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "e75ec2ab6580c0960173530d8aab8e4af7773fc48af565eb132b48ec70534a80"
 }

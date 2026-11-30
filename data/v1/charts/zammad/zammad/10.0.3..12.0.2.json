@@ -80,13 +80,13 @@
           "severity": "warning"
         },
         {
-          "message": "Job/default/stageproof-rel-zammad-init-6c6e1f57-eee9-4519-a35f-4d3d5ce09b3f container zammad-volume-permissions securityContext is weaker at privileged, runAsUser.",
-          "resource": "Job/default/stageproof-rel-zammad-init-6c6e1f57-eee9-4519-a35f-4d3d5ce09b3f",
+          "message": "Job/default/stageproof-rel-zammad-init-3e69e21e-a146-4ffb-8ae3-1edd9d07f5ef container zammad-volume-permissions securityContext is weaker at privileged, runAsUser.",
+          "resource": "Job/default/stageproof-rel-zammad-init-3e69e21e-a146-4ffb-8ae3-1edd9d07f5ef",
           "rule_id": "impact.privilege.securitycontext",
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-405ad943-b853-427d-9278-9c812159961c, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160, Job/default/stageproof-rel-zammad-init-f1f0c874-5c8d-4ffb-92f8-56c26f32123e",
           "message": "Chart default `persistence.accessModes` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.accessModes",
@@ -94,7 +94,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-2bfedbb0-53f7-4052-82d4-8d92087009a2, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-67fb1e4e-5ae3-47f1-87b9-2f4ef5b682d4, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
           "message": "Chart default `persistence.annotations` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.annotations",
@@ -102,7 +102,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e, Job/default/stageproof-rel-zammad-init-efa50c4e-1060-48ae-b81c-0c84c07df1a0",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-6e284b5f-9c0d-4c5e-bdfd-aff0be81a8f6, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
           "message": "Chart default `persistence.enabled` changed from `true` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.enabled",
@@ -110,7 +110,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-31d9c255-2915-40e3-87e2-2bbd8406d549, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-3dcc8aac-c6a0-4b62-9f83-6d2bd900ecc9, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
           "message": "Chart default `persistence.size` changed from `5Gi` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.size",
@@ -118,7 +118,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-27aab7f5-4617-4825-85df-9e1637e0e0e0, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160, Job/default/stageproof-rel-zammad-init-86da2b04-0ab3-441c-8ab8-43371db1227d",
           "message": "Chart default `persistence.storageClass` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.storageClass",
@@ -126,7 +126,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-2d1f6f8f-1d24-4942-8aeb-9f1326661685, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-6e74b93f-372a-4be8-b454-af6fd6e6f988, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
           "message": "Chart default `replicas` changed from `1` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "replicas",
@@ -134,7 +134,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-547151f0-d23f-49eb-92eb-5d4bd0d0dcd8, Job/default/stageproof-rel-zammad-init-8cecbb5a-2ffe-4f3b-b32f-3d27bbdcb95e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-3d0fb7e0-9b8b-4685-b9c7-f5130531cfc9, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
           "message": "Chart default `sidecars` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "sidecars",
@@ -184,6 +184,20 @@
           "severity": "warning"
         },
         {
+          "detail": "The registry answered that this tag or digest is not there.",
+          "message": "Image `docker.io/bitnami/memcached:1.6.23-debian-11-r0` was not found.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-memcached.template.spec.containers[0] memcached",
+          "rule_id": "supply.image.not_found",
+          "severity": "blocker"
+        },
+        {
+          "detail": "The registry answered that this tag or digest is not there.",
+          "message": "Image `docker.io/bitnami/elasticsearch:8.12.0-debian-11-r1` was not found.",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-elasticsearch-master.template.spec.containers[0] elasticsearch",
+          "rule_id": "supply.image.not_found",
+          "severity": "blocker"
+        },
+        {
           "detail": "The registry or the repository is different. The tag check still asks the new repository.",
           "message": "Image repository changed from `index.docker.io/bitnami/bitnami-shell` to `index.docker.io/bitnami/os-shell`.",
           "resource": "StatefulSet/stageproof-check/stageproof-rel-elasticsearch-master.template.spec.initContainers[0] sysctl",
@@ -192,36 +206,22 @@
         },
         {
           "detail": "The registry answered that this tag or digest is not there.",
-          "message": "Image `docker.io/bitnami/elasticsearch:8.12.0-debian-11-r1` was not found.",
-          "resource": "docker.io/bitnami/elasticsearch:8.12.0-debian-11-r1",
-          "rule_id": "supply.image.not_found",
-          "severity": "blocker"
-        },
-        {
-          "detail": "The registry answered that this tag or digest is not there.",
-          "message": "Image `docker.io/bitnami/memcached:1.6.23-debian-11-r0` was not found.",
-          "resource": "docker.io/bitnami/memcached:1.6.23-debian-11-r0",
-          "rule_id": "supply.image.not_found",
-          "severity": "blocker"
-        },
-        {
-          "detail": "The registry answered that this tag or digest is not there.",
           "message": "Image `docker.io/bitnami/os-shell:11-debian-11-r94` was not found.",
-          "resource": "docker.io/bitnami/os-shell:11-debian-11-r94",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-elasticsearch-master.template.spec.initContainers[0] sysctl",
           "rule_id": "supply.image.not_found",
           "severity": "blocker"
         },
         {
           "detail": "The registry answered that this tag or digest is not there.",
           "message": "Image `docker.io/bitnami/postgresql:15.4.0-debian-11-r45` was not found.",
-          "resource": "docker.io/bitnami/postgresql:15.4.0-debian-11-r45",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-postgresql.template.spec.containers[0] postgresql",
           "rule_id": "supply.image.not_found",
           "severity": "blocker"
         },
         {
           "detail": "The registry answered that this tag or digest is not there.",
           "message": "Image `docker.io/bitnami/redis:7.0.12-debian-11-r34` was not found.",
-          "resource": "docker.io/bitnami/redis:7.0.12-debian-11-r34",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-redis-master.template.spec.containers[0] redis",
           "rule_id": "supply.image.not_found",
           "severity": "blocker"
         }
@@ -236,6 +236,6 @@
   "reproduce_command": "stageproof check --repo oci://ghcr.io/zammad/charts --chart zammad --from 10.0.3 --to 12.0.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "a6124f612022916ef6a6ce0d4384ba5e10ae9e792fb89da6337c7bf81c4d0bd8"
 }

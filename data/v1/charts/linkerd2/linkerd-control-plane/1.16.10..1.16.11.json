@@ -89,7 +89,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. CronJob/stageproof-check/linkerd-heartbeat.jobTemplate.spec.template.spec.containers[0] heartbeat container moves from cr.l5d.io/linkerd/controller:stable-2.14.9 to cr.l5d.io/linkerd/controller:stable-2.14.10. Deployment/stageproof-check/linkerd-destination.template.spec.containers[0] linkerd-proxy container moves from cr.l5d.io/linkerd/proxy:stable-2.14.9 to cr.l5d.io/linkerd/proxy:stable-2.14.10. Deployment/stageproof-check/linkerd-destination.template.spec.containers[3] policy container moves from cr.l5d.io/linkerd/policy-controller:stable-2.14.9 to cr.l5d.io/linkerd/policy-controller:stable-2.14.10.",
+          "message": "9 container images changed. 5 references across 4 workloads move from cr.l5d.io/linkerd/controller:stable-2.14.9 to cr.l5d.io/linkerd/controller:stable-2.14.10 (CronJob/stageproof-check/linkerd-heartbeat, Deployment/stageproof-check/linkerd-destination, Deployment/stageproof-check/linkerd-identity, Deployment/stageproof-check/linkerd-proxy-injector). 3 workloads move from cr.l5d.io/linkerd/proxy:stable-2.14.9 to cr.l5d.io/linkerd/proxy:stable-2.14.10 (Deployment/stageproof-check/linkerd-destination, Deployment/stageproof-check/linkerd-identity, Deployment/stageproof-check/linkerd-proxy-injector). Deployment/stageproof-check/linkerd-destination.template.spec.containers[3] policy container moves from cr.l5d.io/linkerd/policy-controller:stable-2.14.9 to cr.l5d.io/linkerd/policy-controller:stable-2.14.10.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -110,6 +110,6 @@
   "reproduce_command": "stageproof check --repo https://helm.linkerd.io/stable --chart linkerd-control-plane --from 1.16.10 --to 1.16.11 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "913e4425cf1ec4293ab3ccdf161b9e09669df2ba551a6fc195fedb455f989247"
 }

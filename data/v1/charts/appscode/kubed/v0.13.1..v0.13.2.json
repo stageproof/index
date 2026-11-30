@@ -73,7 +73,7 @@
         {
           "detail": "A private image and a missing image can both look like this. This is not proof that the tag is missing.",
           "message": "Image `appscode/kubed:v0.13.2` could not be checked. The registry refused the request.",
-          "resource": "appscode/kubed:v0.13.2",
+          "resource": "Deployment/stageproof-check/stageproof-rel-kubed.template.spec.containers[0] kubed",
           "rule_id": "supply.image.unverifiable",
           "severity": "info"
         }
@@ -88,6 +88,6 @@
   "reproduce_command": "stageproof check --repo https://charts.appscode.com/stable/ --chart kubed --from v0.13.1 --to v0.13.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "ea31ad0a3e12b9ed9c1dc5fb6ce10b90dacafa1aaaa88be38a10179baf29994f"
 }

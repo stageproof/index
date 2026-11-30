@@ -90,7 +90,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. Deployment/stageproof-check/metrics-api.template.spec.containers[0] metrics-api container moves from cr.l5d.io/linkerd/metrics-api:stable-2.14.9 to cr.l5d.io/linkerd/metrics-api:stable-2.14.10. Deployment/stageproof-check/tap-injector.template.spec.containers[0] tap-injector container moves from cr.l5d.io/linkerd/tap:stable-2.14.9 to cr.l5d.io/linkerd/tap:stable-2.14.10. Deployment/stageproof-check/web.template.spec.containers[0] web container moves from cr.l5d.io/linkerd/web:stable-2.14.9 to cr.l5d.io/linkerd/web:stable-2.14.10.",
+          "message": "4 container images changed. Deployment/stageproof-check/metrics-api.template.spec.containers[0] metrics-api container moves from cr.l5d.io/linkerd/metrics-api:stable-2.14.9 to cr.l5d.io/linkerd/metrics-api:stable-2.14.10. 2 workloads move from cr.l5d.io/linkerd/tap:stable-2.14.9 to cr.l5d.io/linkerd/tap:stable-2.14.10 (Deployment/stageproof-check/tap, Deployment/stageproof-check/tap-injector). Deployment/stageproof-check/web.template.spec.containers[0] web container moves from cr.l5d.io/linkerd/web:stable-2.14.9 to cr.l5d.io/linkerd/web:stable-2.14.10.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -189,6 +189,6 @@
   "reproduce_command": "stageproof check --repo https://helm.linkerd.io/stable --chart linkerd-viz --from 30.12.10 --to 30.12.11 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "40c056070b4c7644da47747eb8ea173df366e01cfc3d0dc2d1890157adb18421"
 }

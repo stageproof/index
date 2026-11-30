@@ -74,7 +74,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. DaemonSet/stageproof-check/stageproof-rel-falco.template.spec.containers[0] falco container moves from docker.io/falcosecurity/falco:0.45.1 to docker.io/falcosecurity/falco:0.45.2. DaemonSet/stageproof-check/stageproof-rel-falco.template.spec.containers[1] falcoctl-artifact-follow container moves from docker.io/falcosecurity/falcoctl:0.14.2 to docker.io/falcosecurity/falcoctl:0.14.3. DaemonSet/stageproof-check/stageproof-rel-falco.template.spec.initContainers[0] falco-driver-loader container moves from docker.io/falcosecurity/falco-driver-loader:0.45.1 to docker.io/falcosecurity/falco-driver-loader:0.45.2.",
+          "message": "4 container images changed. DaemonSet/stageproof-check/stageproof-rel-falco.template.spec.containers[0] falco container moves from docker.io/falcosecurity/falco:0.45.1 to docker.io/falcosecurity/falco:0.45.2. 2 references in DaemonSet/stageproof-check/stageproof-rel-falco move from docker.io/falcosecurity/falcoctl:0.14.2 to docker.io/falcosecurity/falcoctl:0.14.3. DaemonSet/stageproof-check/stageproof-rel-falco.template.spec.initContainers[0] falco-driver-loader container moves from docker.io/falcosecurity/falco-driver-loader:0.45.1 to docker.io/falcosecurity/falco-driver-loader:0.45.2.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -89,6 +89,6 @@
   "reproduce_command": "stageproof check --repo https://falcosecurity.github.io/charts --chart falco --from 9.2.1 --to 9.2.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "b8a1aa984c3d513ab1639be760e6a07a9eb203d4da77a45a1512d382b6d3687d"
 }

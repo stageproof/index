@@ -100,7 +100,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. DaemonSet/stageproof-check/stageproof-rel-democratic-csi-node.template.spec.containers[0] csi-driver container moves from docker.io/democraticcsi/democratic-csi:latest to ghcr.io/democratic-csi/democratic-csi:latest. DaemonSet/stageproof-check/stageproof-rel-democratic-csi-node.template.spec.containers[1] csi-proxy container moves from docker.io/democraticcsi/csi-grpc-proxy:v0.5.6 to ghcr.io/democratic-csi/csi-grpc-proxy:v0.5.7.",
+          "message": "4 container images changed. 2 workloads move from docker.io/democraticcsi/democratic-csi:latest to ghcr.io/democratic-csi/democratic-csi:latest (DaemonSet/stageproof-check/stageproof-rel-democratic-csi-node, Deployment/stageproof-check/stageproof-rel-democratic-csi-controller). 2 workloads move from docker.io/democraticcsi/csi-grpc-proxy:v0.5.6 to ghcr.io/democratic-csi/csi-grpc-proxy:v0.5.7 (DaemonSet/stageproof-check/stageproof-rel-democratic-csi-node, Deployment/stageproof-check/stageproof-rel-democratic-csi-controller).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -129,6 +129,6 @@
   "reproduce_command": "stageproof check --repo https://democratic-csi.github.io/charts/ --chart democratic-csi --from 0.15.0 --to 0.15.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "3d87e129cea46d49d810e9e5085b61d06c01a313bcf92160e3d106adc30426ed"
 }

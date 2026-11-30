@@ -58,7 +58,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. StatefulSet/default/stageproof-rel-postgres.template.spec.containers[0] postgres container moves from docker.io/postgres:18.7 to docker.io/postgres:19.0.",
+          "message": "2 container images changed. 2 references in StatefulSet/default/stageproof-rel-postgres move from docker.io/postgres:18.7 to docker.io/postgres:19.0.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -73,6 +73,6 @@
   "reproduce_command": "stageproof check --repo https://groundhog2k.github.io/helm-charts/ --chart postgres --from 1.6.9 --to 1.6.10 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "19691fe9b112ed2b7d037b71b76332ab91ef18fde8a676603d8757de8dbcaaeb"
 }

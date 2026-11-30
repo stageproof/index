@@ -70,7 +70,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. CronJob/default/cron-deploy-pipelines.jobTemplate.spec.template.spec.containers[0] cron-deploy-pipelines container moves from docker.getcollate.io/openmetadata/server:2.1.0 to docker.getcollate.io/openmetadata/server:2.1.1.",
+          "message": "4 container images changed. 4 references across 3 workloads move from docker.getcollate.io/openmetadata/server:2.1.0 to docker.getcollate.io/openmetadata/server:2.1.1 (CronJob/default/cron-deploy-pipelines, CronJob/default/cron-reindex, Deployment/default/openmetadata).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -92,6 +92,6 @@
   "reproduce_command": "stageproof check --repo https://helm.open-metadata.org --chart openmetadata --from 2.1.0 --to 2.1.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "8b36198ccfe2c4627af3d79180911c39f99be190f945468c0d58bf80e5ea01f0"
 }

@@ -88,7 +88,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "3 container images changed. Deployment/stageproof-check/stageproof-rel-cluster-gateway.template.spec.containers[0] stageproof-rel-vela-core-cluster-gateway container moves from oamdev/cluster-gateway:v1.9.0-alpha.2 to oamdev/cluster-gateway:v1.9.2@sha256:7cc34439263689a4d11042db38ce54f5da893d8e533c01917f2450dcf11a0544. Deployment/stageproof-check/stageproof-rel-vela-core.template.spec.containers[0] stageproof-rel container moves from oamdev/vela-core:v1.11.1 to oamdev/vela-core:v1.11.2. Job/stageproof-check/stageproof-rel-vela-core-builtin-definitions-apply.template.spec.containers[0] apply container moves from alpine/k8s:1.31.13 to alpine/k8s:1.34.13@sha256:4011c68d73de6803987509ad1ab9520124a27e31484e3f0e45f95a74ecac7a45.",
+          "message": "5 container images changed. Deployment/stageproof-check/stageproof-rel-cluster-gateway.template.spec.containers[0] stageproof-rel-vela-core-cluster-gateway container moves from oamdev/cluster-gateway:v1.9.0-alpha.2 to oamdev/cluster-gateway:v1.9.2@sha256:7cc34439263689a4d11042db38ce54f5da893d8e533c01917f2450dcf11a0544. Deployment/stageproof-check/stageproof-rel-vela-core.template.spec.containers[0] stageproof-rel container moves from oamdev/vela-core:v1.11.1 to oamdev/vela-core:v1.11.2. 3 workloads move from alpine/k8s:1.31.13 to alpine/k8s:1.34.13@sha256:4011c68d73de6803987509ad1ab9520124a27e31484e3f0e45f95a74ecac7a45 (Job/stageproof-check/stageproof-rel-vela-core-builtin-definitions-apply, Job/stageproof-check/stageproof-rel-vela-core-builtin-definitions-delete, Job/stageproof-check/stageproof-rel-vela-core-builtin-definitions-keep).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -115,6 +115,6 @@
   "reproduce_command": "stageproof check --repo https://kubevela.github.io/charts --chart vela-core --from 1.11.1 --to 1.11.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "8ffe4b32bde78a934201b1f49fbeaad422b10f426dc131fab272424207c1b962"
 }

@@ -144,7 +144,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-vault-secrets-operator-controller-manager hashicorp/vault-secrets-operator image moves from hashicorp/vault-secrets-operator:1.6.2 to hashicorp/vault-secrets-operator:2.0.0.",
+          "message": "2 container images changed. 2 workloads move from hashicorp/vault-secrets-operator:1.6.2 to hashicorp/vault-secrets-operator:2.0.0 (Job/stageproof-check/pdcc-stageproof-rel-vault-secrets-operator, Job/stageproof-check/upgrade-crds-stageproof-rel-vault-secrets-operator).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -165,6 +165,6 @@
   "reproduce_command": "stageproof check --repo https://helm.releases.hashicorp.com --chart vault-secrets-operator --from 1.6.2 --to 2.0.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "727352e3f1356212d235528979d8deebb1614ebbc5730c62bccb1094feef8bf1"
 }

@@ -104,7 +104,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "2 container images changed. Deployment/default/stageproof-rel-api-server.template.spec.containers[0] api-server container moves from apache/airflow:3.2.0 to apache/airflow:3.2.2. Deployment/default/stageproof-rel-statsd.template.spec.containers[0] statsd container moves from quay.io/prometheus/statsd-exporter:v0.29.0 to quay.io/prometheus/statsd-exporter:v0.30.0.",
+          "message": "17 container images changed. 16 references across 7 workloads move from apache/airflow:3.2.0 to apache/airflow:3.2.2 (Deployment/default/stageproof-rel-api-server, Deployment/default/stageproof-rel-dag-processor, Deployment/default/stageproof-rel-scheduler, Job/default/stageproof-rel-create-user, Job/default/stageproof-rel-run-airflow-migrations, StatefulSet/default/stageproof-rel-triggerer, StatefulSet/default/stageproof-rel-worker). Deployment/default/stageproof-rel-statsd.template.spec.containers[0] statsd container moves from quay.io/prometheus/statsd-exporter:v0.29.0 to quay.io/prometheus/statsd-exporter:v0.30.0.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -119,6 +119,6 @@
   "reproduce_command": "stageproof check --repo https://airflow.apache.org/ --chart airflow --from 1.21.0 --to 1.22.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "1f7d1dfe3d58e2c54899950aba907a43625a18c8b6fb3c54760c21592129a5b6"
 }

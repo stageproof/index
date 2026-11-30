@@ -76,7 +76,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "4 container images changed. DaemonSet/stageproof-check/stageproof-rel-frr-k8s.template.spec.containers[0] controller container moves from quay.io/metallb/frr-k8s:v0.0.25 to quay.io/metallb/frr-k8s:v0.0.27. DaemonSet/stageproof-check/stageproof-rel-frr-k8s.template.spec.containers[1] frr container moves from quay.io/frrouting/frr:10.4.3 to quay.io/frrouting/frr:10.6.2. DaemonSet/stageproof-check/stageproof-rel-metallb-speaker.template.spec.containers[0] speaker container moves from quay.io/metallb/speaker:v0.16.1 to quay.io/metallb/speaker:v0.16.2. Deployment/stageproof-check/stageproof-rel-metallb-controller.template.spec.containers[0] controller container moves from quay.io/metallb/controller:v0.16.1 to quay.io/metallb/controller:v0.16.2.",
+          "message": "12 container images changed. 5 references across 2 workloads move from quay.io/metallb/frr-k8s:v0.0.25 to quay.io/metallb/frr-k8s:v0.0.27 (DaemonSet/stageproof-check/stageproof-rel-frr-k8s, Deployment/stageproof-check/stageproof-rel-frr-k8s-statuscleaner). 5 references in DaemonSet/stageproof-check/stageproof-rel-frr-k8s move from quay.io/frrouting/frr:10.4.3 to quay.io/frrouting/frr:10.6.2. DaemonSet/stageproof-check/stageproof-rel-metallb-speaker.template.spec.containers[0] speaker container moves from quay.io/metallb/speaker:v0.16.1 to quay.io/metallb/speaker:v0.16.2. Deployment/stageproof-check/stageproof-rel-metallb-controller.template.spec.containers[0] controller container moves from quay.io/metallb/controller:v0.16.1 to quay.io/metallb/controller:v0.16.2.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -103,6 +103,6 @@
   "reproduce_command": "stageproof check --repo https://metallb.github.io/metallb --chart metallb --from 0.16.1 --to 0.16.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "96667a810bdf9b9d1e6d320af16a4e66c63ba56301bc21005e645cd7a1c298a4"
 }

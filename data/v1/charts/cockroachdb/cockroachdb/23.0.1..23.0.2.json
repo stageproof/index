@@ -66,7 +66,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Job/stageproof-check/stageproof-rel-cockroachdb-init.template.spec.containers[0] cluster-init container moves from cockroachdb/cockroach:v26.4.0 to cockroachdb/cockroach:v26.4.1.",
+          "message": "3 container images changed. 3 workloads move from cockroachdb/cockroach:v26.4.0 to cockroachdb/cockroach:v26.4.1 (Job/stageproof-check/stageproof-rel-cockroachdb-init, Pod/stageproof-check/stageproof-rel-cockroachdb-test, StatefulSet/stageproof-check/stageproof-rel-cockroachdb).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -81,6 +81,6 @@
   "reproduce_command": "stageproof check --repo https://charts.cockroachdb.com/ --chart cockroachdb --from 23.0.1 --to 23.0.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "1f2215b9581c334a3b7c06253626434fadc1f72db3c022cd4e237ae2bb74327f"
 }

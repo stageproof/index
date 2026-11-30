@@ -171,7 +171,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. StatefulSet/stageproof-check/stageproof-rel-pulsar-bookie.template.spec.containers[0] stageproof-rel-pulsar-bookie container moves from apachepulsar/pulsar-all:4.0.12 to apachepulsar/pulsar:5.0.0.",
+          "message": "12 container images changed. 12 references across 6 workloads move from apachepulsar/pulsar-all:4.0.12 to apachepulsar/pulsar:5.0.0 (StatefulSet/stageproof-check/stageproof-rel-pulsar-bookie, StatefulSet/stageproof-check/stageproof-rel-pulsar-broker, StatefulSet/stageproof-check/stageproof-rel-pulsar-proxy, StatefulSet/stageproof-check/stageproof-rel-pulsar-recovery, StatefulSet/stageproof-check/stageproof-rel-pulsar-toolset, StatefulSet/stageproof-check/stageproof-rel-pulsar-zookeeper).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -219,6 +219,6 @@
   "reproduce_command": "stageproof check --repo https://pulsar.apache.org/charts --chart pulsar --from 4.7.0 --to 4.8.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "464f4a268463d187c9bc83b365b31de0b4a460533d948a04f846ba9b026068f5"
 }

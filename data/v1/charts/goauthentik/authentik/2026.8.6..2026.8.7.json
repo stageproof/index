@@ -64,7 +64,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-authentik-server.template.spec.containers[0] server container moves from ghcr.io/goauthentik/server:2026.8.6 to ghcr.io/goauthentik/server:2026.8.7.",
+          "message": "2 container images changed. 2 workloads move from ghcr.io/goauthentik/server:2026.8.6 to ghcr.io/goauthentik/server:2026.8.7 (Deployment/stageproof-check/stageproof-rel-authentik-server, Deployment/stageproof-check/stageproof-rel-authentik-worker).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -79,6 +79,6 @@
   "reproduce_command": "stageproof check --repo https://charts.goauthentik.io/ --chart authentik --from 2026.8.6 --to 2026.8.7 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "6308b057c0c9a3e1b57d38eb42825bb2ce667c4e4d4caf3ee880f6ca0ecc97bf"
 }

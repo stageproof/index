@@ -128,7 +128,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "1 container image changed. Deployment/stageproof-check/stageproof-rel-openproject-cron.template.spec.containers[0] cron container moves from docker.io/openproject/openproject:17.9.7-slim to docker.io/openproject/openproject:17.9.8-slim.",
+          "message": "12 container images changed. 12 references across 4 workloads move from docker.io/openproject/openproject:17.9.7-slim to docker.io/openproject/openproject:17.9.8-slim (Deployment/stageproof-check/stageproof-rel-openproject-cron, Deployment/stageproof-check/stageproof-rel-openproject-web, Deployment/stageproof-check/stageproof-rel-openproject-worker-default, Job/stageproof-check/stageproof-rel-openproject-seeder-1).",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -157,6 +157,6 @@
   "reproduce_command": "stageproof check --repo https://charts.openproject.org --chart openproject --from 13.17.4 --to 14.0.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "2ba6bbe998913e71072b5c2c69da0082c48bc1863db88bd1165fb31aaa383935"
 }

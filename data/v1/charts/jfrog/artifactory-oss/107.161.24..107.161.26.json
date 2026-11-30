@@ -81,7 +81,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "4 container images changed. Deployment/default/stageproof-rel-artifactory-frontend.template.spec.containers[1] frontend container moves from releases-docker.jfrog.io/jfrog/frontend:1.652.44 to releases-docker.jfrog.io/jfrog/frontend:1.652.49. Deployment/default/stageproof-rel-artifactory-frontend.template.spec.initContainers[0] copy-system-yaml container moves from releases-docker.jfrog.io/jfrog/echo-mini:20260902 to releases-docker.jfrog.io/jfrog/echo-mini:20260907. Deployment/default/stageproof-rel-artifactory-nginx.template.spec.containers[0] nginx container moves from releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.24 to releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.26. StatefulSet/default/stageproof-rel-artifactory.template.spec.containers[1] metadata container moves from releases-docker.jfrog.io/jfrog/artifactory-oss:7.161.24 to releases-docker.jfrog.io/jfrog/artifactory-oss:7.161.26.",
+          "message": "16 container images changed. Deployment/default/stageproof-rel-artifactory-frontend.template.spec.containers[1] frontend container moves from releases-docker.jfrog.io/jfrog/frontend:1.652.44 to releases-docker.jfrog.io/jfrog/frontend:1.652.49. 8 references across 4 workloads move from releases-docker.jfrog.io/jfrog/echo-mini:20260902 to releases-docker.jfrog.io/jfrog/echo-mini:20260907 (Deployment/default/stageproof-rel-artifactory-frontend, Deployment/default/stageproof-rel-artifactory-jfbus, Deployment/default/stageproof-rel-artifactory-nginx, StatefulSet/default/stageproof-rel-artifactory). Deployment/default/stageproof-rel-artifactory-nginx.template.spec.containers[0] nginx container moves from releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.24 to releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.26. 6 references in StatefulSet/default/stageproof-rel-artifactory move from releases-docker.jfrog.io/jfrog/artifactory-oss:7.161.24 to releases-docker.jfrog.io/jfrog/artifactory-oss:7.161.26.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         }
@@ -96,6 +96,6 @@
   "reproduce_command": "stageproof check --repo https://charts.jfrog.io --chart artifactory-oss --from 107.161.24 --to 107.161.26 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.2",
+  "stageproof_version": "v0.6.1",
   "to_sha256": "10bdb1e472eafa19b7303105e9bb349199116333d013f4fcff1b769d304a08f0"
 }
