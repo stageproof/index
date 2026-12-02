@@ -73,6 +73,6 @@
   "reproduce_command": "stageproof check --repo https://atlassian.github.io/data-center-helm-charts --chart jira --from 2.0.21 --to 2.0.22 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "bb591675902778da65fd9aa2d438f1fa7a626ac3e05bb284fa5128e3a5e4f0a7"
 }

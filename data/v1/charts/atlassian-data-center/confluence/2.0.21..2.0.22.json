@@ -73,6 +73,6 @@
   "reproduce_command": "stageproof check --repo https://atlassian.github.io/data-center-helm-charts --chart confluence --from 2.0.21 --to 2.0.22 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "a98d2c171ffdd6ce9a314d4bb057c60583dcfda791d024276b84febc0c548751"
 }

@@ -44,9 +44,11 @@
       "stars": 13,
       "homepage": "https://akhq.io",
       "release_notes_url": "",
-      "latest": "0.29.1",
+      "latest": "0.29.2",
       "pairs": 41,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 19,
+      "error": "digest mismatch for akhq@0.29.2"
     },
     {
       "id": "allegroai/clearml",
@@ -200,8 +202,8 @@
       "stars": 140,
       "homepage": "https://github.com/argoproj/argo-helm",
       "release_notes_url": "",
-      "latest": "2.0.19",
-      "pairs": 101,
+      "latest": "2.0.20",
+      "pairs": 120,
       "blocked": 1
     },
     {
@@ -248,8 +250,8 @@
       "stars": 20,
       "homepage": "https://www.runatlantis.io",
       "release_notes_url": "",
-      "latest": "7.8.0",
-      "pairs": 136,
+      "latest": "7.9.0",
+      "pairs": 155,
       "blocked": 0
     },
     {
@@ -380,8 +382,8 @@
       "stars": 22,
       "homepage": "https://docs.camunda.io/docs/self-managed/about-self-managed/",
       "release_notes_url": "",
-      "latest": "15.4.6",
-      "pairs": 241,
+      "latest": "15.4.7",
+      "pairs": 260,
       "blocked": 5
     },
     {
@@ -464,8 +466,8 @@
       "stars": 57,
       "homepage": "https://github.com/helm/chartmuseum",
       "release_notes_url": "",
-      "latest": "3.10.4",
-      "pairs": 19,
+      "latest": "3.10.5",
+      "pairs": 38,
       "blocked": 0
     },
     {
@@ -620,8 +622,8 @@
       "stars": 168,
       "homepage": "https://github.com/kubernetes/autoscaler",
       "release_notes_url": "",
-      "latest": "9.60.1",
-      "pairs": 65,
+      "latest": "9.61.0",
+      "pairs": 84,
       "blocked": 0
     },
     {
@@ -692,8 +694,8 @@
       "stars": 21,
       "homepage": "https://github.com/coder/coder",
       "release_notes_url": "",
-      "latest": "2.39.5",
-      "pairs": 252,
+      "latest": "2.40.0",
+      "pairs": 271,
       "blocked": 0
     },
     {
@@ -884,8 +886,8 @@
       "stars": 117,
       "homepage": "https://www.datadoghq.com",
       "release_notes_url": "",
-      "latest": "3.278.0",
-      "pairs": 484,
+      "latest": "3.279.0",
+      "pairs": 502,
       "blocked": 0,
       "failed": 1,
       "error": "digest mismatch for datadog@3.267.0"
@@ -1294,8 +1296,8 @@
       "stars": 34,
       "homepage": "https://github.com/FairwindsOps/charts/tree/master/stable/vpa",
       "release_notes_url": "",
-      "latest": "5.2.0",
-      "pairs": 36,
+      "latest": "5.2.1",
+      "pairs": 55,
       "blocked": 0
     },
     {
@@ -1534,8 +1536,8 @@
       "stars": 15,
       "homepage": "https://grafana.com/docs/tempo/latest/",
       "release_notes_url": "",
-      "latest": "4.2.1",
-      "pairs": 291,
+      "latest": "4.2.2",
+      "pairs": 310,
       "blocked": 1
     },
     {
@@ -1606,9 +1608,9 @@
       "stars": 76,
       "homepage": "https://grafana.com/docs/helm-charts/mimir-distributed/latest/",
       "release_notes_url": "",
-      "latest": "6.2.2",
-      "pairs": 34,
-      "blocked": 16
+      "latest": "6.2.3",
+      "pairs": 53,
+      "blocked": 28
     },
     {
       "id": "grafana/pyroscope",
@@ -1618,8 +1620,8 @@
       "stars": 14,
       "homepage": "https://grafana.com/oss/pyroscope/",
       "release_notes_url": "",
-      "latest": "2.4.4",
-      "pairs": 53,
+      "latest": "2.5.0",
+      "pairs": 72,
       "blocked": 0
     },
     {
@@ -1918,8 +1920,8 @@
       "stars": 255,
       "homepage": "https://www.jenkins.io/",
       "release_notes_url": "",
-      "latest": "5.14.5",
-      "pairs": 341,
+      "latest": "5.14.8",
+      "pairs": 360,
       "blocked": 0
     },
     {
@@ -1966,8 +1968,8 @@
       "stars": 18,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "0.39.1",
-      "pairs": 55,
+      "latest": "0.39.2",
+      "pairs": 74,
       "blocked": 0
     },
     {
@@ -2038,8 +2040,8 @@
       "stars": 14,
       "homepage": "https://kestra.io",
       "release_notes_url": "",
-      "latest": "2.0.14",
-      "pairs": 211,
+      "latest": "2.1.0",
+      "pairs": 230,
       "blocked": 11
     },
     {
@@ -2194,8 +2196,8 @@
       "stars": 14,
       "homepage": "https://langfuse.com/",
       "release_notes_url": "",
-      "latest": "2.3.0",
-      "pairs": 115,
+      "latest": "2.3.1",
+      "pairs": 134,
       "blocked": 7
     },
     {
@@ -2243,7 +2245,7 @@
       "homepage": "https://vcluster.com",
       "release_notes_url": "",
       "latest": "0.38.0",
-      "pairs": 109,
+      "pairs": 110,
       "blocked": 1
     },
     {
@@ -2290,8 +2292,8 @@
       "stars": 15,
       "homepage": "https://mattermost.com",
       "release_notes_url": "",
-      "latest": "6.6.112",
-      "pairs": 62,
+      "latest": "6.6.113",
+      "pairs": 81,
       "blocked": 0
     },
     {
@@ -2446,9 +2448,9 @@
       "stars": 29,
       "homepage": "https://netdata.cloud/",
       "release_notes_url": "",
-      "latest": "3.7.182",
-      "pairs": 85,
-      "blocked": 4
+      "latest": "3.7.183",
+      "pairs": 104,
+      "blocked": 6
     },
     {
       "id": "nextcloud/nextcloud",
@@ -2724,8 +2726,8 @@
       "stars": 57,
       "homepage": "https://opentelemetry.io/",
       "release_notes_url": "",
-      "latest": "0.183.2",
-      "pairs": 174,
+      "latest": "0.184.1",
+      "pairs": 193,
       "blocked": 1
     },
     {
@@ -2736,8 +2738,8 @@
       "stars": 32,
       "homepage": "https://opentelemetry.io/",
       "release_notes_url": "",
-      "latest": "0.129.3",
-      "pairs": 170,
+      "latest": "0.130.0",
+      "pairs": 189,
       "blocked": 0
     },
     {
@@ -2868,8 +2870,8 @@
       "stars": 1237,
       "homepage": "https://github.com/prometheus-operator/kube-prometheus",
       "release_notes_url": "",
-      "latest": "94.2.2",
-      "pairs": 604,
+      "latest": "94.4.0",
+      "pairs": 623,
       "blocked": 11
     },
     {
@@ -2880,9 +2882,11 @@
       "stars": 92,
       "homepage": "https://github.com/kubernetes/kube-state-metrics/",
       "release_notes_url": "",
-      "latest": "9.1.0",
-      "pairs": 78,
-      "blocked": 0
+      "latest": "9.1.1",
+      "pairs": 96,
+      "blocked": 0,
+      "failed": 1,
+      "error": "digest mismatch for kube-state-metrics@9.0.0"
     },
     {
       "id": "prometheus-community/prometheus",
@@ -2892,8 +2896,8 @@
       "stars": 559,
       "homepage": "https://prometheus.io/",
       "release_notes_url": "",
-      "latest": "31.0.0",
-      "pairs": 206,
+      "latest": "31.0.1",
+      "pairs": 224,
       "blocked": 0,
       "failed": 1,
       "error": "digest mismatch for prometheus@31.0.0"
@@ -3038,8 +3042,8 @@
       "stars": 34,
       "homepage": "https://qdrant.tech",
       "release_notes_url": "",
-      "latest": "1.20.2",
-      "pairs": 50,
+      "latest": "1.20.3",
+      "pairs": 69,
       "blocked": 0
     },
     {
@@ -3062,8 +3066,8 @@
       "stars": 141,
       "homepage": "https://rancher.com",
       "release_notes_url": "",
-      "latest": "2.15.3",
-      "pairs": 36,
+      "latest": "2.16.0",
+      "pairs": 55,
       "blocked": 0
     },
     {
@@ -3194,9 +3198,9 @@
       "stars": 18,
       "homepage": "https://signoz.io/",
       "release_notes_url": "",
-      "latest": "0.151.0",
-      "pairs": 166,
-      "blocked": 0
+      "latest": "1.0.0",
+      "pairs": 185,
+      "blocked": 19
     },
     {
       "id": "smallstep/step-certificates",
@@ -3266,8 +3270,8 @@
       "stars": 30,
       "homepage": "https://www.sonatype.com/products/sonatype-nexus-repository",
       "release_notes_url": "",
-      "latest": "5.27.0",
-      "pairs": 58,
+      "latest": "5.28.0",
+      "pairs": 77,
       "blocked": 0
     },
     {
@@ -3326,8 +3330,8 @@
       "stars": 13,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "19.0.1",
-      "pairs": 595,
+      "latest": "19.0.2",
+      "pairs": 614,
       "blocked": 108
     },
     {
@@ -3410,9 +3414,9 @@
       "stars": 28,
       "homepage": "https://valkey.io/valkey-helm/",
       "release_notes_url": "",
-      "latest": "1.0.0",
-      "pairs": 44,
-      "blocked": 21
+      "latest": "1.1.0",
+      "pairs": 63,
+      "blocked": 39
     },
     {
       "id": "vaultwarden/vaultwarden",
@@ -3434,9 +3438,9 @@
       "stars": 34,
       "homepage": "https://vector.dev/",
       "release_notes_url": "",
-      "latest": "0.62.1",
-      "pairs": 41,
-      "blocked": 2
+      "latest": "0.63.0",
+      "pairs": 60,
+      "blocked": 3
     },
     {
       "id": "verdaccio/verdaccio",
@@ -3609,5 +3613,5 @@
   ],
   "notice": "chart defaults only; run with your values files",
   "schema_version": 1,
-  "stageproof_version": "v0.6.1"
+  "stageproof_version": "v0.8.0"
 }

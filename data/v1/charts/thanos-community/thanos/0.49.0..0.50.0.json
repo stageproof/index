@@ -56,6 +56,6 @@
   "reproduce_command": "stageproof check --repo https://thanos-community.github.io/helm-charts --chart thanos --from 0.49.0 --to 0.50.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "62a59f22711273a96bd2a1001ebb33cb023e2a79b211c865e01c936250cd4858"
 }

@@ -67,6 +67,6 @@
   "reproduce_command": "stageproof check --repo https://helm.influxdata.com/ --chart telegraf --from 1.8.78 --to 1.8.79 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "f9247adced96273eadc0c74aa452c9fb58cda7bcb4124596547da0f35ee89880"
 }

@@ -134,27 +134,6 @@
           "severity": "warning"
         },
         {
-          "detail": "The request timed out, or the registry returned a rate limit or a server error. This is not proof that the tag is missing.",
-          "message": "Image `public.ecr.aws/sumologic/autoinstrumentation-dotnet:1.20.0` could not be checked. The registry did not answer.",
-          "resource": "Deployment/stageproof-check/stageproof-rel-opentelemetry-operator.template.spec.containers[0] auto-instrumentation-dotnet-image",
-          "rule_id": "supply.registry_unreachable",
-          "severity": "info"
-        },
-        {
-          "detail": "The request timed out, or the registry returned a rate limit or a server error. This is not proof that the tag is missing.",
-          "message": "Image `public.ecr.aws/sumologic/autoinstrumentation-java:2.34.0` could not be checked. The registry did not answer.",
-          "resource": "Deployment/stageproof-check/stageproof-rel-opentelemetry-operator.template.spec.containers[0] auto-instrumentation-java-image",
-          "rule_id": "supply.registry_unreachable",
-          "severity": "info"
-        },
-        {
-          "detail": "The request timed out, or the registry returned a rate limit or a server error. This is not proof that the tag is missing.",
-          "message": "Image `public.ecr.aws/sumologic/autoinstrumentation-nodejs:0.83.1` could not be checked. The registry did not answer.",
-          "resource": "Deployment/stageproof-check/stageproof-rel-opentelemetry-operator.template.spec.containers[0] auto-instrumentation-nodejs-image",
-          "rule_id": "supply.registry_unreachable",
-          "severity": "info"
-        },
-        {
           "detail": "Webhook configurations and API services would call an address that is not running. Objects without a name cannot be applied.",
           "message": "Not sent to the API server: MutatingWebhookConfiguration/default/stageproof-rel-opentelemetry-operator-mutation, ValidatingWebhookConfiguration/default/stageproof-rel-opentelemetry-operator-validation, MutatingWebhookConfiguration/default/stageproof-rel-opentelemetry-operator-mutation, ValidatingWebhookConfiguration/default/stageproof-rel-opentelemetry-operator-validation.",
           "rule_id": "k8s.apply.not_exercised",
@@ -206,6 +185,6 @@
   "reproduce_command": "stageproof check --repo https://sumologic.github.io/sumologic-kubernetes-collection --chart sumologic --from 6.4.0 --to 6.5.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "0bc2c8a93c8546742449fea681cb0586da770797ef69e51d4717dc392acc08b9"
 }

@@ -80,13 +80,13 @@
           "severity": "warning"
         },
         {
-          "message": "Job/default/stageproof-rel-zammad-init-3e69e21e-a146-4ffb-8ae3-1edd9d07f5ef container zammad-volume-permissions securityContext is weaker at privileged, runAsUser.",
-          "resource": "Job/default/stageproof-rel-zammad-init-3e69e21e-a146-4ffb-8ae3-1edd9d07f5ef",
+          "message": "Job/default/stageproof-rel-zammad-init-69ecd671-fb0d-4a67-9b96-49104ed63a12 container zammad-volume-permissions securityContext is weaker at privileged, runAsUser.",
+          "resource": "Job/default/stageproof-rel-zammad-init-69ecd671-fb0d-4a67-9b96-49104ed63a12",
           "rule_id": "impact.privilege.securitycontext",
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160, Job/default/stageproof-rel-zammad-init-f1f0c874-5c8d-4ffb-92f8-56c26f32123e",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-1bfc12d7-bfbd-404a-aa90-8594c0d35900, Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7",
           "message": "Chart default `persistence.accessModes` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.accessModes",
@@ -94,7 +94,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-67fb1e4e-5ae3-47f1-87b9-2f4ef5b682d4, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7, Job/default/stageproof-rel-zammad-init-55c68996-041a-497a-9241-bc33a6ff3460",
           "message": "Chart default `persistence.annotations` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.annotations",
@@ -102,7 +102,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-6e284b5f-9c0d-4c5e-bdfd-aff0be81a8f6, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7, Job/default/stageproof-rel-zammad-init-9c53bd31-dcf4-46a3-b8c3-ce17ee7be803",
           "message": "Chart default `persistence.enabled` changed from `true` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.enabled",
@@ -110,7 +110,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-3dcc8aac-c6a0-4b62-9f83-6d2bd900ecc9, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-20304873-b11b-44d4-a5c0-70008434b65d, Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7",
           "message": "Chart default `persistence.size` changed from `5Gi` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.size",
@@ -118,7 +118,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160, Job/default/stageproof-rel-zammad-init-86da2b04-0ab3-441c-8ab8-43371db1227d",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7, Job/default/stageproof-rel-zammad-init-9f5df534-b611-431d-b63c-c60ff50a67ed",
           "message": "Chart default `persistence.storageClass` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "persistence.storageClass",
@@ -126,7 +126,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-6e74b93f-372a-4be8-b454-af6fd6e6f988, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7, Job/default/stageproof-rel-zammad-init-8f030d85-9e8b-4980-a01b-8600bf7d474e",
           "message": "Chart default `replicas` changed from `1` to `unset` and the rendered objects differ.",
           "proof": "render",
           "resource": "replicas",
@@ -134,7 +134,7 @@
           "severity": "warning"
         },
         {
-          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-3d0fb7e0-9b8b-4685-b9c7-f5130531cfc9, Job/default/stageproof-rel-zammad-init-7e6ec84b-1866-4e97-8869-39d65cf5d160",
+          "detail": "Affected objects: Job/default/stageproof-rel-zammad-init-5515f597-6cb9-4eae-af6b-2a982f57bcb7, Job/default/stageproof-rel-zammad-init-6d5b4743-18de-47d1-acb3-110cdfb5b473",
           "message": "Chart default `sidecars` changed and the rendered objects differ.",
           "proof": "render",
           "resource": "sidecars",
@@ -236,6 +236,6 @@
   "reproduce_command": "stageproof check --repo oci://ghcr.io/zammad/charts --chart zammad --from 10.0.3 --to 12.0.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "a6124f612022916ef6a6ce0d4384ba5e10ae9e792fb89da6337c7bf81c4d0bd8"
 }

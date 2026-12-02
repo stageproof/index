@@ -84,6 +84,6 @@
   "reproduce_command": "stageproof check --repo https://grafana-community.github.io/helm-charts/ --chart loki --from 21.6.3 --to 21.6.4 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.6.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "5f919a67f69e05ebf0b51674ea21e8cffe2fa0ec17d39bc374cc6704953fc5a0"
 }
