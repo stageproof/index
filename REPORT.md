@@ -4,11 +4,11 @@ These numbers are chart defaults only. They are not a check of any cluster's val
 
 The stored files were checked against Kubernetes 1.35. A removed API is a finding about that minor.
 
-Newest adjacent upgrade: 9 charts blocked, 5 not checked, 286 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
+Newest adjacent upgrade: 8 charts blocked, 5 not checked, 287 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 23034. Blocked: 1938. Not checked: 863. Passed: 20233.
+Upgrade pairs: 23470. Blocked: 1957. Not checked: 863. Passed: 20650.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -16,6 +16,9 @@ A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a 
 
 A stored pair names a version that is not in that chart's `meta.json` versions list. The upstream index dropped or renamed that version string. The file is kept.
 
+- `apache-solr/solr-operator` version `0.2.6` is named by 1 stored pair
+- `apache-solr/solr-operator` version `0.2.7` is named by 1 stored pair
+- `apache-solr/solr-operator` version `0.2.8` is named by 1 stored pair
 - `rook/rook-ceph` version `v1.21.2` is named by 1 stored pair
 - `rook/rook-ceph-cluster` version `v1.21.2` is named by 1 stored pair
 
@@ -26,15 +29,15 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 | Cause | Pairs |
 |---|---:|
 | only a removed API | 647 |
-| only a chart-defaults render problem | 181 |
-| an upgrade hazard | 1002 |
+| only a chart-defaults render problem | 182 |
+| an upgrade hazard | 1020 |
 | more than one of those | 108 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
 - `v0.5.1`: 1656
-- `v0.8.0`: 817
+- `v0.8.0`: 1253
 - `v0.5.2`: 617
 - `v0.6.1`: 407
 - `v0.5.0`: 171
@@ -46,12 +49,12 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `crd.not_upgraded_by_helm` | 402 | 1468 |
-| `k8s.apply.immutable_field` | 399 | 502 |
+| `crd.not_upgraded_by_helm` | 420 | 1522 |
+| `k8s.apply.immutable_field` | 417 | 520 |
 | `supply.image.not_found` | 258 | 400 |
-| `k8s.upgrade.immutable_selector_changed` | 135 | 194 |
+| `k8s.upgrade.immutable_selector_changed` | 153 | 212 |
 | `helm.template.render_failed` | 122 | 122 |
-| `k8s.apply.invalid` | 93 | 396 |
+| `k8s.apply.invalid` | 94 | 397 |
 | `impact.delete.crd` | 61 | 351 |
 | `helm.values.new_required_unset` | 34 | 42 |
 | `impact.delete.pvc` | 27 | 29 |

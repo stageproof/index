@@ -47,7 +47,7 @@
       "latest": "0.29.2",
       "pairs": 41,
       "blocked": 0,
-      "failed": 19,
+      "failed": 1,
       "error": "digest mismatch for akhq@0.29.2"
     },
     {
@@ -166,8 +166,8 @@
       "stars": 846,
       "homepage": "https://github.com/argoproj/argo-helm",
       "release_notes_url": "",
-      "latest": "10.20.2",
-      "pairs": 307,
+      "latest": "10.20.4",
+      "pairs": 326,
       "blocked": 0
     },
     {
@@ -526,8 +526,8 @@
       "stars": 30,
       "homepage": "https://www.keycloak.org",
       "release_notes_url": "",
-      "latest": "0.22.4",
-      "pairs": 37,
+      "latest": "0.23.0",
+      "pairs": 56,
       "blocked": 0
     },
     {
@@ -538,9 +538,11 @@
       "stars": 15,
       "homepage": "https://mariadb.org",
       "release_notes_url": "",
-      "latest": "0.17.1",
+      "latest": "0.17.3",
       "pairs": 37,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 19,
+      "error": "https://registry-1.docker.io/v2/cloudpirates/mariadb/manifests/0.17.2: 429 Too Many Requests"
     },
     {
       "id": "cloudpirates-minio/minio",
@@ -552,7 +554,9 @@
       "release_notes_url": "",
       "latest": "0.14.0",
       "pairs": 37,
-      "blocked": 1
+      "blocked": 1,
+      "failed": 1,
+      "error": "https://registry-1.docker.io/v2/cloudpirates/minio/manifests/0.13.4: 429 Too Many Requests"
     },
     {
       "id": "cloudpirates-mongodb/mongodb",
@@ -564,7 +568,9 @@
       "release_notes_url": "",
       "latest": "0.20.6",
       "pairs": 37,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 1,
+      "error": "https://registry-1.docker.io/v2/cloudpirates/mongodb/manifests/0.20.5: 429 Too Many Requests"
     },
     {
       "id": "cloudpirates-postgres/postgres",
@@ -574,8 +580,8 @@
       "stars": 25,
       "homepage": "https://www.postgresql.org",
       "release_notes_url": "",
-      "latest": "0.22.1",
-      "pairs": 37,
+      "latest": "0.23.0",
+      "pairs": 56,
       "blocked": 0
     },
     {
@@ -598,8 +604,8 @@
       "stars": 41,
       "homepage": "https://www.redis.io",
       "release_notes_url": "",
-      "latest": "0.42.0",
-      "pairs": 45,
+      "latest": "0.42.1",
+      "pairs": 64,
       "blocked": 0
     },
     {
@@ -610,9 +616,11 @@
       "stars": 13,
       "homepage": "https://www.valkey.io",
       "release_notes_url": "",
-      "latest": "0.26.1",
+      "latest": "0.26.2",
       "pairs": 37,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 19,
+      "error": "https://registry-1.docker.io/v2/cloudpirates/valkey/manifests/0.26.1: 429 Too Many Requests"
     },
     {
       "id": "cluster-autoscaler/cluster-autoscaler",
@@ -634,8 +642,8 @@
       "stars": 18,
       "homepage": "https://www.cockroachlabs.com",
       "release_notes_url": "",
-      "latest": "23.0.2",
-      "pairs": 77,
+      "latest": "23.0.3",
+      "pairs": 96,
       "blocked": 0
     },
     {
@@ -888,9 +896,7 @@
       "release_notes_url": "",
       "latest": "3.279.0",
       "pairs": 502,
-      "blocked": 0,
-      "failed": 1,
-      "error": "digest mismatch for datadog@3.267.0"
+      "blocked": 0
     },
     {
       "id": "datadog/datadog-operator",
@@ -912,8 +918,8 @@
       "stars": 21,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.1.12",
-      "pairs": 144,
+      "latest": "1.1.13",
+      "pairs": 163,
       "blocked": 1
     },
     {
@@ -1056,9 +1062,9 @@
       "stars": 16,
       "homepage": "https://d7y.io/",
       "release_notes_url": "",
-      "latest": "1.11.0",
-      "pairs": 145,
-      "blocked": 5
+      "latest": "1.11.1",
+      "pairs": 164,
+      "blocked": 6
     },
     {
       "id": "drone/drone",
@@ -1476,8 +1482,8 @@
       "stars": 212,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "0.95.1",
-      "pairs": 118,
+      "latest": "0.95.2",
+      "pairs": 137,
       "blocked": 0
     },
     {
@@ -1500,8 +1506,8 @@
       "stars": 57,
       "homepage": "https://grafana.com",
       "release_notes_url": "",
-      "latest": "14.7.0",
-      "pairs": 245,
+      "latest": "14.7.1",
+      "pairs": 264,
       "blocked": 1
     },
     {
@@ -1512,8 +1518,8 @@
       "stars": 57,
       "homepage": "https://grafana-community.github.io/helm-charts",
       "release_notes_url": "",
-      "latest": "21.6.4",
-      "pairs": 368,
+      "latest": "21.6.5",
+      "pairs": 387,
       "blocked": 2
     },
     {
@@ -1536,8 +1542,8 @@
       "stars": 15,
       "homepage": "https://grafana.com/docs/tempo/latest/",
       "release_notes_url": "",
-      "latest": "4.2.2",
-      "pairs": 310,
+      "latest": "4.2.3",
+      "pairs": 329,
       "blocked": 1
     },
     {
@@ -1836,8 +1842,8 @@
       "stars": 85,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.8",
-      "pairs": 84,
+      "latest": "1.30.9",
+      "pairs": 103,
       "blocked": 1
     },
     {
@@ -1848,8 +1854,8 @@
       "stars": 18,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.8",
-      "pairs": 84,
+      "latest": "1.30.9",
+      "pairs": 103,
       "blocked": 0
     },
     {
@@ -1860,8 +1866,8 @@
       "stars": 78,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.8",
-      "pairs": 84,
+      "latest": "1.30.9",
+      "pairs": 103,
       "blocked": 2
     },
     {
@@ -1872,8 +1878,8 @@
       "stars": 143,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.8",
-      "pairs": 84,
+      "latest": "1.30.9",
+      "pairs": 103,
       "blocked": 0
     },
     {
@@ -1884,8 +1890,8 @@
       "stars": 15,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.8",
-      "pairs": 84,
+      "latest": "1.30.9",
+      "pairs": 103,
       "blocked": 0
     },
     {
@@ -2676,8 +2682,8 @@
       "stars": 12,
       "homepage": "https://www.openproject.org/",
       "release_notes_url": "",
-      "latest": "14.0.0",
-      "pairs": 115,
+      "latest": "15.0.0",
+      "pairs": 134,
       "blocked": 3
     },
     {
@@ -2858,8 +2864,8 @@
       "stars": 60,
       "homepage": "https://prometheus.io/",
       "release_notes_url": "",
-      "latest": "2.5.2",
-      "pairs": 106,
+      "latest": "2.5.3",
+      "pairs": 125,
       "blocked": 0
     },
     {
@@ -2870,8 +2876,8 @@
       "stars": 1237,
       "homepage": "https://github.com/prometheus-operator/kube-prometheus",
       "release_notes_url": "",
-      "latest": "94.4.0",
-      "pairs": 623,
+      "latest": "94.4.1",
+      "pairs": 642,
       "blocked": 11
     },
     {
@@ -2884,9 +2890,7 @@
       "release_notes_url": "",
       "latest": "9.1.1",
       "pairs": 96,
-      "blocked": 0,
-      "failed": 1,
-      "error": "digest mismatch for kube-state-metrics@9.0.0"
+      "blocked": 0
     },
     {
       "id": "prometheus-community/prometheus",
@@ -2896,8 +2900,8 @@
       "stars": 559,
       "homepage": "https://prometheus.io/",
       "release_notes_url": "",
-      "latest": "31.0.1",
-      "pairs": 224,
+      "latest": "31.0.2",
+      "pairs": 242,
       "blocked": 0,
       "failed": 1,
       "error": "digest mismatch for prometheus@31.0.0"
@@ -3198,9 +3202,9 @@
       "stars": 18,
       "homepage": "https://signoz.io/",
       "release_notes_url": "",
-      "latest": "1.0.0",
-      "pairs": 185,
-      "blocked": 19
+      "latest": "1.0.1",
+      "pairs": 204,
+      "blocked": 37
     },
     {
       "id": "smallstep/step-certificates",
@@ -3234,8 +3238,8 @@
       "stars": 21,
       "homepage": "https://www.sonatype.com/products/sonatype-nexus-repository",
       "release_notes_url": "",
-      "latest": "98.3.0",
-      "pairs": 102,
+      "latest": "99.0.0",
+      "pairs": 121,
       "blocked": 2
     },
     {
@@ -3342,8 +3346,8 @@
       "stars": 14,
       "homepage": "https://thanos.io/",
       "release_notes_url": "",
-      "latest": "0.50.0",
-      "pairs": 120,
+      "latest": "0.54.1",
+      "pairs": 139,
       "blocked": 4
     },
     {

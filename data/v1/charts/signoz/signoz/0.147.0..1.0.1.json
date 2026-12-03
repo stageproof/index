@@ -1,0 +1,261 @@
+{
+  "from_sha256": "dd0440dee5ab06fe3948bbe630d85d00f3526a0aa2bba3a69a8f209cafc06835",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "0.147.0",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 50 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "upgrade signals",
+          "status": "warn",
+          "summary": "4 named changes"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "7 new or changed image tags checked"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "fail",
+          "summary": "1 rejection"
+        },
+        {
+          "name": "impact",
+          "status": "fail",
+          "summary": "Compared stored objects for 8 of 9 objects, and rendered objects for the rest."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "fail",
+          "summary": "1 removed API or immutable upgrade blocker"
+        }
+      ],
+      "exit_code": 1,
+      "findings": [
+        {
+          "message": "Helm will delete StatefulSet/default/stageproof-rel-signoz. persistentVolumeClaimRetentionPolicy.whenDeleted is not Delete, so the claims created for it stay.",
+          "resource": "StatefulSet/default/stageproof-rel-signoz",
+          "rule_id": "impact.delete.statefulset",
+          "severity": "warning"
+        },
+        {
+          "message": "Helm will delete StatefulSet/stageproof-check/stageproof-rel-zookeeper. persistentVolumeClaimRetentionPolicy.whenDeleted is not Delete, so the claims created for it stay.",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-zookeeper",
+          "rule_id": "impact.delete.statefulset",
+          "severity": "warning"
+        },
+        {
+          "message": "Helm will delete objects the new chart does not render: ClusterRole/stageproof-check/stageproof-rel-signoz-otel-collector-stageproof-check, ClusterRoleBinding/stageproof-check/stageproof-rel-signoz-otel-collector-stageproof-check, ConfigMap/default/stageproof-rel-signoz-otel-collector, ConfigMap/stageproof-check/stageproof-rel-clickhouse-operator-etc-confd-files, ConfigMap/stageproof-check/stageproof-rel-clickhouse-operator-etc-configd-files, ConfigMap/stageproof-check/stageproof-rel-clickhouse-operator-etc-files, ConfigMap/stageproof-check/stageproof-rel-clickhouse-operator-etc-templatesd-files, ConfigMap/stageproof-check/stageproof-rel-clickhouse-operator-etc-usersd-files, ConfigMap/stageproof-check/stageproof-rel-clickhouse-scripts, ConfigMap/stageproof-check/stageproof-rel-zookeeper-scripts, Deployment/default/stageproof-rel-signoz-otel-collector, Job/default/signoz-telemetrystore-migrator, Service/default/stageproof-rel-signoz, Service/default/stageproof-rel-signoz-otel-collector, Service/stageproof-check/stageproof-rel-zookeeper, Service/stageproof-check/stageproof-rel-zookeeper-headless, Service/stageproof-check/stageproof-rel-zookeeper-metrics, ServiceAccount/default/signoz-telemetrystore-migrator, ServiceAccount/default/stageproof-rel-signoz, ServiceAccount/default/stageproof-rel-signoz-otel-collector.",
+          "rule_id": "impact.delete",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD clickhouseinstallations.clickhouse.altinity.com under crds/ changed (spec.configuration.clusters.items.insecure type, spec.configuration.clusters.items.layout.replicas.items.shards.items.insecure type, spec.configuration.clusters.items.layout.replicas.items.shards.items.secure type, spec.configuration.clusters.items.layout.shards.items.internalReplication type, spec.configuration.clusters.items.layout.shards.items.replicas.items.insecure type, spec.configuration.clusters.items.layout.shards.items.replicas.items.secure type, spec.configuration.clusters.items.layout.type removed, spec.configuration.clusters.items.layout.type type, spec.configuration.clusters.items.secret.auto type, spec.configuration.clusters.items.secure type, spec.configuration.clusters.items.zookeeper.nodes.items.secure type, spec.configuration.zookeeper.nodes.items.secure type, spec.defaults.replicasUseFQDN type, spec.reconciling.policy enum, spec.stop type, spec.templates.hostTemplates.items.spec.insecure type, spec.templates.hostTemplates.items.spec.secure type, spec.troubleshoot type). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/clickhouseinstallations.clickhouse.altinity.com",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "blocker"
+        },
+        {
+          "message": "The CRD clickhouseinstallationtemplates.clickhouse.altinity.com under crds/ changed (spec.configuration.clusters.items.insecure type, spec.configuration.clusters.items.layout.replicas.items.shards.items.insecure type, spec.configuration.clusters.items.layout.replicas.items.shards.items.secure type, spec.configuration.clusters.items.layout.shards.items.internalReplication type, spec.configuration.clusters.items.layout.shards.items.replicas.items.insecure type, spec.configuration.clusters.items.layout.shards.items.replicas.items.secure type, spec.configuration.clusters.items.layout.type removed, spec.configuration.clusters.items.layout.type type, spec.configuration.clusters.items.secret.auto type, spec.configuration.clusters.items.secure type, spec.configuration.clusters.items.zookeeper.nodes.items.secure type, spec.configuration.zookeeper.nodes.items.secure type, spec.defaults.replicasUseFQDN type, spec.reconciling.policy enum, spec.stop type, spec.templates.hostTemplates.items.spec.insecure type, spec.templates.hostTemplates.items.spec.secure type, spec.troubleshoot type). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/clickhouseinstallationtemplates.clickhouse.altinity.com",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "blocker"
+        },
+        {
+          "message": "The CRD clickhousekeeperinstallations.clickhouse-keeper.altinity.com under crds/ changed (the file is new). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/clickhousekeeperinstallations.clickhouse-keeper.altinity.com",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "warning"
+        },
+        {
+          "message": "The CRD clickhouseoperatorconfigurations.clickhouse.altinity.com under crds/ changed (spec.label.appendScope type, spec.reconcile.host.wait.exclude type, spec.reconcile.host.wait.include type, spec.watch.namespaces type, spec.watch.namespaces.items removed, spec.watch.namespaces.items type). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.",
+          "resource": "CustomResourceDefinition/default/clickhouseoperatorconfigurations.clickhouse.altinity.com",
+          "rule_id": "crd.not_upgraded_by_helm",
+          "severity": "blocker"
+        },
+        {
+          "message": "ClusterRole/default/stageproof-rel-clickhouse-operator-crd-install adds rules that the current chart did not have.",
+          "resource": "ClusterRole/default/stageproof-rel-clickhouse-operator-crd-install",
+          "rule_id": "impact.privilege.rbac",
+          "severity": "warning"
+        },
+        {
+          "message": "ClusterRole/default/stageproof-rel-signoz-otel-collector-stageproof-check adds rules that the current chart did not have.",
+          "resource": "ClusterRole/default/stageproof-rel-signoz-otel-collector-stageproof-check",
+          "rule_id": "impact.privilege.rbac",
+          "severity": "warning"
+        },
+        {
+          "message": "Role/stageproof-check/stageproof-rel-clickhouse-operator adds rules that the current chart did not have.",
+          "resource": "Role/stageproof-check/stageproof-rel-clickhouse-operator",
+          "rule_id": "impact.privilege.rbac",
+          "severity": "warning"
+        },
+        {
+          "message": "Role/stageproof-check/stageproof-rel-clickhouse-operator-upgrade adds rules that the current chart did not have.",
+          "resource": "Role/stageproof-check/stageproof-rel-clickhouse-operator-upgrade",
+          "rule_id": "impact.privilege.rbac",
+          "severity": "warning"
+        },
+        {
+          "message": "Role/stageproof-check/stageproof-rel-signoz-uninstall adds rules that the current chart did not have.",
+          "resource": "Role/stageproof-check/stageproof-rel-signoz-uninstall",
+          "rule_id": "impact.privilege.rbac",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-signoz-otel-collector, Deployment/stageproof-check/stageproof-rel-signoz-otel-collector",
+          "message": "Chart default `otelCollector.config.exporters.clickhouselogsexporter.timeout` changed from `10s` to `45s` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.config.exporters.clickhouselogsexporter.timeout",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-signoz-otel-collector, Deployment/stageproof-check/stageproof-rel-signoz-otel-collector",
+          "message": "Chart default `otelCollector.config.exporters.metadataexporter.timeout` changed from `10s` to `45s` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.config.exporters.metadataexporter.timeout",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-signoz-otel-collector, Deployment/stageproof-check/stageproof-rel-signoz-otel-collector",
+          "message": "Chart default `otelCollector.config.service.pipelines.logs.processors` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.config.service.pipelines.logs.processors",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-signoz-otel-collector, Deployment/stageproof-check/stageproof-rel-signoz-otel-collector",
+          "message": "Chart default `otelCollector.config.service.pipelines.metrics.processors` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.config.service.pipelines.metrics.processors",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-signoz-otel-collector, Deployment/stageproof-check/stageproof-rel-signoz-otel-collector",
+          "message": "Chart default `otelCollector.config.service.pipelines.traces.processors` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.config.service.pipelines.traces.processors",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-signoz-otel-collector, Job/stageproof-check/signoz-telemetrystore-migrator-1",
+          "message": "Chart default `otelCollector.image.repository` changed from `signoz/signoz-otel-collector` to `docker.io/signoz/signoz-otel-collector` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.image.repository",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-signoz-otel-collector, Job/stageproof-check/signoz-telemetrystore-migrator-1",
+          "message": "Chart default `otelCollector.image.tag` changed from `v0.144.14` to `v0.166.0` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "otelCollector.image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: StatefulSet/stageproof-check/stageproof-rel-signoz",
+          "message": "Chart default `signoz.image.repository` changed from `signoz/signoz` to `docker.io/signoz/signoz` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "signoz.image.repository",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: StatefulSet/stageproof-check/stageproof-rel-signoz",
+          "message": "Chart default `signoz.image.tag` changed from `v0.147.0` to `v0.153.0` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "signoz.image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Job/stageproof-check/signoz-telemetrystore-migrator-1, ServiceAccount/stageproof-check/signoz-telemetrystore-migrator",
+          "message": "Chart default `telemetryStoreMigrator.serviceAccount.create` changed from `true` to `false` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "telemetryStoreMigrator.serviceAccount.create",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-clickhouse-operator changed at spec.template.metadata.annotations.checksum/confd-files. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-clickhouse-operator",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "detail": "Stageproof does not read that project's upgrade notes. A skip of more than one minor version, or a new major version, is named here and does not block.",
+          "message": "Chart version moves from 0.147.0 to 1.0.1, a new major version.",
+          "rule_id": "helm.release.version_span",
+          "severity": "warning"
+        },
+        {
+          "detail": "This is the chart's declared application version. It is not a test that the registry tag exists.",
+          "message": "appVersion moves from v0.147.0 to v0.153.0. The image that the chart runs may change with it.",
+          "rule_id": "helm.release.app_version_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
+          "message": "3 container images changed. ClickHouseInstallation/stageproof-check/stageproof-rel-clickhouse.templates.podTemplates[0].spec.containers[0] clickhouse container moves from docker.io/clickhouse/clickhouse-server:25.12.5 to clickhouse/clickhouse-server:25.12.5. ClickHouseInstallation/stageproof-check/stageproof-rel-clickhouse.templates.podTemplates[0].spec.initContainers[0] stageproof-rel-clickhouse-udf-init container moves from docker.io/alpine:3.18.2 to clickhouse/clickhouse-server:25.12.5. Deployment/stageproof-check/stageproof-rel-clickhouse-operator.template.spec.containers[1] metrics-exporter container moves from docker.io/altinity/metrics-exporter:0.21.2 to altinity/metrics-exporter:0.27.4.",
+          "rule_id": "helm.image.changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "A rehearsal installs the chart into an empty cluster. It does not upgrade data that is already there. An empty-cluster result of 0 restarts does not mean an existing workload stayed up.",
+          "message": "This chart ships custom resource definitions, and the application it runs is changing. Custom resources that already exist on a real cluster are not in this check.",
+          "rule_id": "helm.operator.existing_custom_resources",
+          "severity": "warning"
+        },
+        {
+          "detail": "The registry or the repository is different. The tag check still asks the new repository.",
+          "message": "Image repository changed from `index.docker.io/library/alpine` to `index.docker.io/clickhouse/clickhouse-server`.",
+          "resource": "ClickHouseInstallation/stageproof-check/stageproof-rel-clickhouse.templates.podTemplates[0].spec.initContainers[0] stageproof-rel-clickhouse-udf-init",
+          "rule_id": "supply.image.moved",
+          "severity": "info"
+        },
+        {
+          "message": "Kubernetes rejected the update. `spec.selector` is immutable.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-clickhouse-operator",
+          "rule_id": "k8s.apply.immutable_field",
+          "severity": "blocker"
+        },
+        {
+          "detail": "Kubernetes forbids mutating Deployment/StatefulSet/DaemonSet label selectors in-place without recreating the workload.",
+          "message": "Immutable `spec.selector.matchLabels` changed from map[app.kubernetes.io/component:operator app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:clickhouse] to map[app.kubernetes.io/instance:stageproof-rel app.kubernetes.io/name:clickhouse-operator]. An in-place `helm upgrade` will fail.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-clickhouse-operator",
+          "rule_id": "k8s.upgrade.immutable_selector_changed",
+          "severity": "blocker"
+        }
+      ],
+      "head_ref": "1.0.1",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "BLOCKED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://charts.signoz.io --chart signoz --from 0.147.0 --to 1.0.1 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "caaf58a55b3ce56e93ce5558d9ec2d8b111b643325f3cf8b7de35575ba7af699"
+}
