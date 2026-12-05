@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -26,6 +27,20 @@ import (
 )
 
 const userAgent = "stageproof-index (https://github.com/stageproof/index)"
+
+const (
+	hostParallel      = 4
+	dockerHubParallel = 1
+)
+
+// dockerHubGap is the pause after a Docker Hub request before the next one
+// for that host may start. Tests shorten it.
+var dockerHubGap = time.Second
+
+// retryWait is the first pause after a 429 or a 5xx. Each later attempt
+// waits twice as long. Tests shorten it. The request still fails when the
+// retries are exhausted.
+var retryWait = time.Second
 
 // HTTP fetches charts from a Helm HTTP repository or an oci:// registry.
 type HTTP struct {
@@ -334,18 +349,47 @@ type hostLimit struct {
 }
 
 func (h *hostLimit) acquire(host string) func() {
+	key := hostKey(host)
+	slots := hostParallel
+	if dockerHubHost(key) {
+		slots = dockerHubParallel
+	}
 	h.mu.Lock()
 	if h.ch == nil {
 		h.ch = map[string]chan struct{}{}
 	}
-	c, ok := h.ch[host]
+	c, ok := h.ch[key]
 	if !ok {
-		c = make(chan struct{}, 4)
-		h.ch[host] = c
+		c = make(chan struct{}, slots)
+		h.ch[key] = c
 	}
 	h.mu.Unlock()
 	c <- struct{}{}
-	return func() { <-c }
+	return func() {
+		// Hold the only Docker Hub slot through the pause, so the next
+		// manifest or blob request cannot start beside this one.
+		if dockerHubHost(key) && dockerHubGap > 0 {
+			time.Sleep(dockerHubGap)
+		}
+		<-c
+	}
+}
+
+func hostKey(host string) string {
+	host = strings.ToLower(strings.TrimSpace(host))
+	if name, _, err := net.SplitHostPort(host); err == nil {
+		host = name
+	}
+	return host
+}
+
+func dockerHubHost(host string) bool {
+	switch hostKey(host) {
+	case "registry-1.docker.io", "index.docker.io", "docker.io":
+		return true
+	default:
+		return false
+	}
 }
 
 func (h *HTTP) get(ctx context.Context, raw, accept string) ([]byte, error) {
@@ -364,7 +408,7 @@ func (h *HTTP) get(ctx context.Context, raw, accept string) ([]byte, error) {
 		req.Header.Set("Accept", accept)
 	}
 	var last error
-	wait := time.Second
+	wait := retryWait
 	for attempt := 0; attempt < 4; attempt++ {
 		resp, err := h.client().Do(req)
 		if err != nil {
@@ -556,7 +600,7 @@ func (h *HTTP) registryGet(ctx context.Context, raw, accept string) ([]byte, err
 	release := h.hosts.acquire(u.Host)
 	defer release()
 	var last error
-	wait := time.Second
+	wait := retryWait
 	var token string
 	for attempt := 0; attempt < 4; attempt++ {
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, raw, nil)
