@@ -1,0 +1,37 @@
+{
+  "from_sha256": "d3d67f460f9f94bb6d10950315fc0953799efc0ee60332e3c475e755e99c0e04",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "6.17.0",
+      "checked": "files",
+      "checks": [
+        {
+          "name": "required values gate",
+          "status": "fail",
+          "summary": "1 new unset `required` value introduced by the upgrade"
+        }
+      ],
+      "exit_code": 1,
+      "findings": [
+        {
+          "detail": "Template requirement: \"otel.endpoint is required when otel.enabled\"",
+          "message": "Upgraded chart introduces a NEW `required` value `otel.endpoint` that is unset in your values.",
+          "resource": "otel.endpoint",
+          "rule_id": "helm.values.new_required_unset",
+          "severity": "blocker"
+        }
+      ],
+      "head_ref": "7.0.0",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "BLOCKED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://stefanprodan.github.io/podinfo --chart podinfo --from 6.17.0 --to 7.0.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "11473a812b0aa1afde0c66f7b3cc0e356505ef847a086588905b3d0016bb4874"
+}
