@@ -94,9 +94,11 @@
       "stars": 15,
       "homepage": "https://solr.apache.org",
       "release_notes_url": "",
-      "latest": "0.9.1",
-      "pairs": 9,
-      "blocked": 0
+      "latest": "0.10.0",
+      "pairs": 18,
+      "blocked": 0,
+      "failed": 1,
+      "error": "digest mismatch for solr@0.4.0"
     },
     {
       "id": "apache-solr/solr-operator",
@@ -106,9 +108,11 @@
       "stars": 22,
       "homepage": "https://solr.apache.org/operator",
       "release_notes_url": "",
-      "latest": "0.9.1",
-      "pairs": 13,
-      "blocked": 9
+      "latest": "0.10.0",
+      "pairs": 23,
+      "blocked": 17,
+      "failed": 1,
+      "error": "digest mismatch for solr-operator@0.3.0"
     },
     {
       "id": "apache/pulsar",
@@ -166,8 +170,8 @@
       "stars": 846,
       "homepage": "https://github.com/argoproj/argo-helm",
       "release_notes_url": "",
-      "latest": "10.20.4",
-      "pairs": 326,
+      "latest": "10.20.6",
+      "pairs": 345,
       "blocked": 0
     },
     {
@@ -202,8 +206,8 @@
       "stars": 140,
       "homepage": "https://github.com/argoproj/argo-helm",
       "release_notes_url": "",
-      "latest": "2.0.20",
-      "pairs": 120,
+      "latest": "2.0.21",
+      "pairs": 139,
       "blocked": 1
     },
     {
@@ -287,8 +291,8 @@
       "homepage": "https://karpenter.sh/",
       "release_notes_url": "",
       "latest": "1.15.3",
-      "pairs": 37,
-      "blocked": 19
+      "pairs": 38,
+      "blocked": 20
     },
     {
       "id": "aws/aws-for-fluent-bit",
@@ -886,8 +890,8 @@
       "stars": 117,
       "homepage": "https://www.datadoghq.com",
       "release_notes_url": "",
-      "latest": "3.279.2",
-      "pairs": 539,
+      "latest": "3.280.0",
+      "pairs": 558,
       "blocked": 0
     },
     {
@@ -946,9 +950,9 @@
       "stars": 16,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "2.9.4",
-      "pairs": 37,
-      "blocked": 10
+      "latest": "2.10.0",
+      "pairs": 56,
+      "blocked": 18
     },
     {
       "id": "deliveryhero/node-problem-detector",
@@ -1198,8 +1202,8 @@
       "stars": 14,
       "homepage": "https://github.com/enix/kube-image-keeper",
       "release_notes_url": "",
-      "latest": "3.0.0",
-      "pairs": 31,
+      "latest": "3.0.1",
+      "pairs": 50,
       "blocked": 1
     },
     {
@@ -1498,8 +1502,8 @@
       "stars": 57,
       "homepage": "https://grafana.com",
       "release_notes_url": "",
-      "latest": "14.7.1",
-      "pairs": 264,
+      "latest": "14.8.0",
+      "pairs": 283,
       "blocked": 1
     },
     {
@@ -1534,8 +1538,8 @@
       "stars": 15,
       "homepage": "https://grafana.com/docs/tempo/latest/",
       "release_notes_url": "",
-      "latest": "4.4.1",
-      "pairs": 348,
+      "latest": "4.4.3",
+      "pairs": 367,
       "blocked": 1
     },
     {
@@ -1726,8 +1730,8 @@
       "stars": 42,
       "homepage": "https://github.com/pajikos/home-assistant-helm-chart",
       "release_notes_url": "",
-      "latest": "0.3.94",
-      "pairs": 160,
+      "latest": "0.3.95",
+      "pairs": 179,
       "blocked": 0
     },
     {
@@ -1834,9 +1838,11 @@
       "stars": 85,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.9",
+      "latest": "",
       "pairs": 103,
-      "blocked": 1
+      "blocked": 1,
+      "failed": 1,
+      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
     },
     {
       "id": "istio-official/cni",
@@ -1846,9 +1852,11 @@
       "stars": 18,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.9",
+      "latest": "",
       "pairs": 103,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 1,
+      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
     },
     {
       "id": "istio-official/gateway",
@@ -1858,9 +1866,11 @@
       "stars": 78,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.9",
+      "latest": "",
       "pairs": 103,
-      "blocked": 2
+      "blocked": 2,
+      "failed": 1,
+      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
     },
     {
       "id": "istio-official/istiod",
@@ -1870,9 +1880,11 @@
       "stars": 143,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.9",
+      "latest": "",
       "pairs": 103,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 1,
+      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
     },
     {
       "id": "istio-official/ztunnel",
@@ -1882,9 +1894,11 @@
       "stars": 15,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "1.30.9",
+      "latest": "",
       "pairs": 103,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 1,
+      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
     },
     {
       "id": "jaegertracing/jaeger",
@@ -1894,8 +1908,8 @@
       "stars": 81,
       "homepage": "https://jaegertracing.io",
       "release_notes_url": "",
-      "latest": "4.20.1",
-      "pairs": 85,
+      "latest": "4.21.0",
+      "pairs": 104,
       "blocked": 1
     },
     {
@@ -1918,8 +1932,8 @@
       "stars": 255,
       "homepage": "https://www.jenkins.io/",
       "release_notes_url": "",
-      "latest": "5.14.17",
-      "pairs": 398,
+      "latest": "5.14.22",
+      "pairs": 417,
       "blocked": 0
     },
     {
@@ -2050,8 +2064,8 @@
       "stars": 12,
       "homepage": "https://github.com/kiali/kiali",
       "release_notes_url": "",
-      "latest": "2.35.0",
-      "pairs": 19,
+      "latest": "2.36.0",
+      "pairs": 38,
       "blocked": 0
     },
     {
@@ -2194,8 +2208,8 @@
       "stars": 14,
       "homepage": "https://langfuse.com/",
       "release_notes_url": "",
-      "latest": "2.3.3",
-      "pairs": 172,
+      "latest": "2.4.0",
+      "pairs": 191,
       "blocked": 7
     },
     {
@@ -2736,8 +2750,8 @@
       "stars": 32,
       "homepage": "https://opentelemetry.io/",
       "release_notes_url": "",
-      "latest": "0.130.0",
-      "pairs": 189,
+      "latest": "0.131.0",
+      "pairs": 208,
       "blocked": 0
     },
     {
@@ -3156,8 +3170,8 @@
       "stars": 18,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "4.56.0",
-      "pairs": 106,
+      "latest": "4.57.0",
+      "pairs": 125,
       "blocked": 2
     },
     {
@@ -3228,8 +3242,8 @@
       "stars": 21,
       "homepage": "https://www.sonatype.com/products/sonatype-nexus-repository",
       "release_notes_url": "",
-      "latest": "99.0.0",
-      "pairs": 121,
+      "latest": "99.1.0",
+      "pairs": 140,
       "blocked": 2
     },
     {
@@ -3480,8 +3494,8 @@
       "stars": 47,
       "homepage": "https://github.com/VictoriaMetrics/helm-charts",
       "release_notes_url": "",
-      "latest": "0.100.0",
-      "pairs": 226,
+      "latest": "0.100.1",
+      "pairs": 245,
       "blocked": 1
     },
     {
@@ -3528,8 +3542,8 @@
       "stars": 18,
       "homepage": "https://weblate.org/",
       "release_notes_url": "",
-      "latest": "0.5.51",
-      "pairs": 67,
+      "latest": "1.0.0",
+      "pairs": 86,
       "blocked": 2
     },
     {
