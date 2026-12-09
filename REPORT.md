@@ -4,11 +4,11 @@ These numbers are chart defaults only. They are not a check of any cluster's val
 
 The stored files were checked against Kubernetes 1.35. A removed API is a finding about that minor.
 
-Newest adjacent upgrade: 9 charts blocked, 5 not checked, 286 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
+Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 24632. Blocked: 2023. Not checked: 867. Passed: 21742.
+Upgrade pairs: 25012. Blocked: 2082. Not checked: 908. Passed: 22022.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -29,14 +29,14 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 | Cause | Pairs |
 |---|---:|
 | only a removed API | 647 |
-| only a chart-defaults render problem | 210 |
-| an upgrade hazard | 1058 |
-| more than one of those | 108 |
+| only a chart-defaults render problem | 213 |
+| an upgrade hazard | 1105 |
+| more than one of those | 117 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 2415
+- `v0.8.0`: 2795
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -49,12 +49,12 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `crd.not_upgraded_by_helm` | 438 | 1558 |
-| `k8s.apply.immutable_field` | 426 | 529 |
+| `crd.not_upgraded_by_helm` | 468 | 1615 |
+| `k8s.apply.immutable_field` | 452 | 555 |
 | `supply.image.not_found` | 258 | 400 |
-| `k8s.upgrade.immutable_selector_changed` | 161 | 220 |
+| `k8s.upgrade.immutable_selector_changed` | 170 | 229 |
 | `helm.template.render_failed` | 122 | 122 |
-| `k8s.apply.invalid` | 94 | 397 |
+| `k8s.apply.invalid` | 106 | 409 |
 | `impact.delete.crd` | 72 | 384 |
 | `helm.values.new_required_unset` | 62 | 70 |
 | `impact.delete.pvc` | 27 | 29 |
