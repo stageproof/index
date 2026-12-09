@@ -26,11 +26,11 @@ jobs:
         with:
           version: "v3.22.1"
 
-      - name: Install Stageproof v0.8.0
+      - name: Install Stageproof v0.9.0
         run: |
           set -euo pipefail
-          curl -fsSL -o stageproof.tar.gz https://github.com/stageproof/stageproof/releases/download/v0.8.0/stageproof_0.8.0_linux_amd64.tar.gz
-          echo "480a2011e3644d47e3e3908a75994c91bd63ee864e04e4bcca2c279eee97fe2f  stageproof.tar.gz" | sha256sum -c
+          curl -fsSL -o stageproof.tar.gz https://github.com/stageproof/stageproof/releases/download/v0.9.0/stageproof_0.9.0_linux_amd64.tar.gz
+          echo "dcfbe2000f75d92484be475038e6d29c9f74c754dfd7aaf86d2e2c68d7694e42  stageproof.tar.gz" | sha256sum -c
           tar -xzf stageproof.tar.gz stageproof
           echo "STAGEPROOF_BIN=$PWD/stageproof" >> "$GITHUB_ENV"
 
