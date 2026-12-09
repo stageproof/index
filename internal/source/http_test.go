@@ -7,12 +7,15 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/stageproof/index/internal/charts"
 )
@@ -235,6 +238,176 @@ func TestUntarRejectsParentPaths(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(filepath.Dir(dest), "evil")); !os.IsNotExist(err) {
 		t.Fatal("escaped file was written")
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) {
+	return f(r)
+}
+
+func TestDockerHubRequestsDoNotOverlap(t *testing.T) {
+	old := dockerHubGap
+	dockerHubGap = 0
+	t.Cleanup(func() { dockerHubGap = old })
+
+	entered := make(chan struct{}, 2)
+	hold := make(chan struct{})
+	h := &HTTP{Client: &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		entered <- struct{}{}
+		<-hold
+		return jsonResponse(r, `{"tags":["1.0.0"]}`), nil
+	})}}
+	item := charts.Chart{Repo: "oci://registry-1.docker.io/cloudpirates/mariadb", Chart: "mariadb"}
+	var wg sync.WaitGroup
+	defer wg.Wait()
+	defer close(hold)
+	for i := 0; i < 2; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if _, err := h.Versions(context.Background(), item); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	select {
+	case <-entered:
+	case <-time.After(2 * time.Second):
+		t.Fatal("first Docker Hub request did not start")
+	}
+	select {
+	case <-entered:
+		t.Fatal("second Docker Hub request started while the first was still in flight")
+	case <-time.After(80 * time.Millisecond):
+	}
+}
+
+func TestOtherRegistriesStillRunTogether(t *testing.T) {
+	entered := make(chan struct{}, 2)
+	hold := make(chan struct{})
+	h := &HTTP{Client: &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		entered <- struct{}{}
+		<-hold
+		return jsonResponse(r, `{"tags":["1.0.0"]}`), nil
+	})}}
+	item := charts.Chart{Repo: "oci://charts.example/demo", Chart: "demo"}
+	var wg sync.WaitGroup
+	defer wg.Wait()
+	defer close(hold)
+	for i := 0; i < 2; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if _, err := h.Versions(context.Background(), item); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	for i := 0; i < 2; i++ {
+		select {
+		case <-entered:
+		case <-time.After(2 * time.Second):
+			t.Fatal("registry requests did not overlap")
+		}
+	}
+}
+
+func TestDockerHubPortSharesTheSlot(t *testing.T) {
+	old := dockerHubGap
+	dockerHubGap = 0
+	t.Cleanup(func() { dockerHubGap = old })
+	var lim hostLimit
+	release := lim.acquire("registry-1.docker.io")
+	got := make(chan struct{})
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		rel := lim.acquire("registry-1.docker.io:443")
+		close(got)
+		rel()
+	}()
+	select {
+	case <-got:
+		t.Error("port form ran beside the bare host")
+	case <-time.After(50 * time.Millisecond):
+	}
+	release()
+	select {
+	case <-got:
+	case <-time.After(time.Second):
+		t.Error("port form did not start after the bare host finished")
+	}
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("docker hub request did not finish")
+	}
+}
+
+func TestDockerHubPausesBetweenRequests(t *testing.T) {
+	old := dockerHubGap
+	dockerHubGap = 60 * time.Millisecond
+	t.Cleanup(func() { dockerHubGap = old })
+	var lim hostLimit
+	start := time.Now()
+	lim.acquire("registry-1.docker.io")()
+	lim.acquire("Registry-1.Docker.io:443")()
+	if time.Since(start) < 100*time.Millisecond {
+		t.Fatalf("pause %s, want at least 100ms", time.Since(start))
+	}
+}
+
+func TestDockerHub429StillFailsTheFetch(t *testing.T) {
+	oldRetry := retryWait
+	oldGap := dockerHubGap
+	retryWait = time.Millisecond
+	dockerHubGap = 0
+	t.Cleanup(func() {
+		retryWait = oldRetry
+		dockerHubGap = oldGap
+	})
+	var calls int
+	h := &HTTP{Client: &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		calls++
+		return &http.Response{
+			StatusCode: http.StatusTooManyRequests,
+			Status:     "429 Too Many Requests",
+			Body:       io.NopCloser(strings.NewReader("no")),
+			Header:     make(http.Header),
+			Request:    r,
+		}, nil
+	})}}
+	_, err := h.Versions(context.Background(), charts.Chart{
+		Repo:  "oci://registry-1.docker.io/cloudpirates/mariadb",
+		Chart: "mariadb",
+	})
+	if err == nil || !strings.Contains(err.Error(), "429 Too Many Requests") {
+		t.Fatal(err)
+	}
+	if calls != 4 {
+		t.Fatalf("attempts %d, want 4", calls)
+	}
+}
+
+func TestDockerHubHostMatchesTheRegistry(t *testing.T) {
+	if !dockerHubHost("registry-1.docker.io") || !dockerHubHost("registry-1.docker.io:443") || !dockerHubHost("DOCKER.IO") {
+		t.Fatal("docker hub host was not recognized")
+	}
+	if dockerHubHost("ghcr.io") || dockerHubHost("charts.example") {
+		t.Fatal("non-docker host was treated as docker hub")
+	}
+}
+
+func jsonResponse(r *http.Request, body string) *http.Response {
+	return &http.Response{
+		StatusCode:    http.StatusOK,
+		Status:        "200 OK",
+		Body:          io.NopCloser(strings.NewReader(body)),
+		Header:        make(http.Header),
+		ContentLength: int64(len(body)),
+		Request:       r,
 	}
 }
 
