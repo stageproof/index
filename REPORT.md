@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 26088. Blocked: 2152. Not checked: 908. Passed: 23028.
+Upgrade pairs: 26231. Blocked: 2152. Not checked: 908. Passed: 23171.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -38,7 +38,7 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 3871
+- `v0.8.0`: 4014
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
