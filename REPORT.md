@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 26231. Blocked: 2152. Not checked: 908. Passed: 23171.
+Upgrade pairs: 26782. Blocked: 2186. Not checked: 908. Passed: 23688.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -31,14 +31,14 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 | Cause | Pairs |
 |---|---:|
 | only a removed API | 647 |
-| only a chart-defaults render problem | 232 |
-| an upgrade hazard | 1148 |
-| more than one of those | 125 |
+| only a chart-defaults render problem | 239 |
+| an upgrade hazard | 1149 |
+| more than one of those | 151 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 4014
+- `v0.8.0`: 4565
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -51,12 +51,12 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `k8s.apply.immutable_field` | 503 | 606 |
-| `crd.not_upgraded_by_helm` | 485 | 1666 |
+| `crd.not_upgraded_by_helm` | 511 | 1926 |
+| `k8s.apply.immutable_field` | 504 | 607 |
 | `supply.image.not_found` | 258 | 400 |
-| `k8s.upgrade.immutable_selector_changed` | 195 | 254 |
-| `helm.template.render_failed` | 130 | 130 |
-| `k8s.apply.invalid` | 117 | 420 |
+| `k8s.upgrade.immutable_selector_changed` | 196 | 255 |
+| `k8s.apply.invalid` | 143 | 680 |
+| `helm.template.render_failed` | 137 | 137 |
 | `impact.delete.crd` | 72 | 384 |
 | `helm.values.new_required_unset` | 70 | 78 |
 | `impact.delete.pvc` | 27 | 29 |
@@ -78,16 +78,6 @@ API `policy/v1beta1` (PodSecurityPolicy) is not served by Kubernetes 1.35.0.
 stageproof check --repo https://charts.releases.teleport.dev --chart teleport-cluster --from 10.2.0 --to 10.2.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
-### `k8s.apply.immutable_field`
-
-`jfrog/artifactory` 107.104.17 to 107.111.4, report `v0.5.1`.
-
-Kubernetes rejected the update. `spec` is immutable.
-
-```
-stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
-```
-
 ### `crd.not_upgraded_by_helm`
 
 `prometheus-community/kube-prometheus-stack` 92.22.0 to 93.9.0, report `v0.4.0`.
@@ -96,6 +86,16 @@ The CRD alertmanagers.monitoring.coreos.com under crds/ changed (spec.clusterTLS
 
 ```
 stageproof check --repo https://prometheus-community.github.io/helm-charts --chart kube-prometheus-stack --from 92.22.0 --to 93.9.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
+```
+
+### `k8s.apply.immutable_field`
+
+`jfrog/artifactory` 107.104.17 to 107.111.4, report `v0.5.1`.
+
+Kubernetes rejected the update. `spec` is immutable.
+
+```
+stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `supply.image.not_found`
@@ -118,16 +118,6 @@ Immutable `spec.selector.matchLabels` changed from map[app.kubernetes.io/instanc
 stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
-### `helm.template.render_failed`
-
-`sonarqube/sonarqube` 10.8.1 to 2025.1.0, report `v0.4.0`.
-
-Candidate chart (`--to`) failed `helm template` rendering.
-
-```
-stageproof check --repo https://SonarSource.github.io/helm-chart-sonarqube --chart sonarqube --from 10.8.1 --to 2025.1.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
-```
-
 ### `k8s.apply.invalid`
 
 `sonatype/nxrm-ha` 70.1.0 to 71.0.0, report `v0.4.0`.
@@ -136,6 +126,16 @@ Kubernetes rejected `spec.updateStrategy.rollingUpdate` on StatefulSet/nexusrepo
 
 ```
 stageproof check --repo https://sonatype.github.io/helm3-charts/ --chart nxrm-ha --from 70.1.0 --to 71.0.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
+```
+
+### `helm.template.render_failed`
+
+`sonarqube/sonarqube` 10.8.1 to 2025.1.0, report `v0.4.0`.
+
+Candidate chart (`--to`) failed `helm template` rendering.
+
+```
+stageproof check --repo https://SonarSource.github.io/helm-chart-sonarqube --chart sonarqube --from 10.8.1 --to 2025.1.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `impact.delete.crd`
