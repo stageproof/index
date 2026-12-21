@@ -4,11 +4,11 @@ These numbers are chart defaults only. They are not a check of any cluster's val
 
 The stored files were checked against Kubernetes 1.35. A removed API is a finding about that minor.
 
-Newest adjacent upgrade: 11 charts blocked, 5 not checked, 284 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
+Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 28705. Blocked: 2301. Not checked: 968. Passed: 25436.
+Upgrade pairs: 28838. Blocked: 2319. Not checked: 968. Passed: 25551.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -31,14 +31,14 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 | Cause | Pairs |
 |---|---:|
 | only a removed API | 647 |
-| only a chart-defaults render problem | 255 |
+| only a chart-defaults render problem | 273 |
 | an upgrade hazard | 1241 |
 | more than one of those | 158 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 6488
+- `v0.8.0`: 6621
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -57,8 +57,8 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | `k8s.upgrade.immutable_selector_changed` | 239 | 298 |
 | `k8s.apply.invalid` | 153 | 690 |
 | `helm.template.render_failed` | 150 | 150 |
+| `helm.values.new_required_unset` | 88 | 96 |
 | `impact.delete.crd` | 72 | 384 |
-| `helm.values.new_required_unset` | 70 | 78 |
 | `impact.delete.pvc` | 27 | 29 |
 | `crd.existing_object_invalid` | 9 | 32 |
 | `impact.delete.namespace` | 5 | 9 |
@@ -138,16 +138,6 @@ Candidate chart (`--to`) failed `helm template` rendering.
 stageproof check --repo https://SonarSource.github.io/helm-chart-sonarqube --chart sonarqube --from 10.8.1 --to 2025.1.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
-### `impact.delete.crd`
-
-`minio-operator/operator` 6.0.4 to 7.1.1, report `v0.4.0`.
-
-Helm will delete CustomResourceDefinition/default/miniojobs.job.min.io. A templated custom resource definition that the new chart does not render is removed, and Kubernetes then deletes every object of that kind.
-
-```
-stageproof check --repo https://operator.min.io --chart operator --from 6.0.4 --to 7.1.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
-```
-
 ### `helm.values.new_required_unset`
 
 `teleport-agent-kube/teleport-cluster` 11.3.27 to 12.0.1, report `v0.4.0`.
@@ -156,6 +146,16 @@ Upgraded chart introduces a NEW `required` value `auth.teleportConfig` that is u
 
 ```
 stageproof check --repo https://charts.releases.teleport.dev --chart teleport-cluster --from 11.3.27 --to 12.0.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
+```
+
+### `impact.delete.crd`
+
+`minio-operator/operator` 6.0.4 to 7.1.1, report `v0.4.0`.
+
+Helm will delete CustomResourceDefinition/default/miniojobs.job.min.io. A templated custom resource definition that the new chart does not render is removed, and Kubernetes then deletes every object of that kind.
+
+```
+stageproof check --repo https://operator.min.io --chart operator --from 6.0.4 --to 7.1.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `impact.delete.pvc`

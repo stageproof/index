@@ -1,0 +1,71 @@
+{
+  "from_sha256": "e9ae70f75db4194e9caba55c4c29f04240704e80130b2bfe7dd599052f6c7bc5",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "5.15.18",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 14 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "2 new or changed image tags checked"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "pass",
+          "summary": "Kubernetes 1.35.0 accepted the upgrade"
+        },
+        {
+          "name": "impact",
+          "status": "pass",
+          "summary": "Compared stored objects for 12 of 13 objects, and rendered objects for the rest."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "pass",
+          "summary": "current Kubernetes was checked by API server 1.35.0"
+        }
+      ],
+      "exit_code": 0,
+      "findings": [
+        {
+          "detail": "Affected objects: Pod/stageproof-check/stageproof-rel-ui-test-a52gy, Pod/stageproof-check/stageproof-rel-ui-test-aqxve",
+          "message": "Chart default `controller.JCasC.authorizationStrategy` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.JCasC.authorizationStrategy",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Pod/stageproof-check/stageproof-rel-ui-test-49sck, Pod/stageproof-check/stageproof-rel-ui-test-aqxve",
+          "message": "Chart default `controller.JCasC.securityRealm` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.JCasC.securityRealm",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        }
+      ],
+      "head_ref": "5.15.20",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "PASSED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://charts.jenkins.io/ --chart jenkins --from 5.15.18 --to 5.15.20 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "4de87517d4a04b4fe54471968da9dc83cab59d10e6a640f2a1028139a25d818f"
+}

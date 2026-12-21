@@ -598,8 +598,8 @@
       "stars": 41,
       "homepage": "https://www.redis.io",
       "release_notes_url": "",
-      "latest": "0.42.8",
-      "pairs": 140,
+      "latest": "0.42.10",
+      "pairs": 159,
       "blocked": 0
     },
     {
@@ -610,8 +610,8 @@
       "stars": 13,
       "homepage": "https://www.valkey.io",
       "release_notes_url": "",
-      "latest": "0.27.0",
-      "pairs": 79,
+      "latest": "0.27.1",
+      "pairs": 98,
       "blocked": 0
     },
     {
@@ -874,8 +874,8 @@
       "stars": 53,
       "homepage": "https://redis.io/",
       "release_notes_url": "",
-      "latest": "4.51.0",
-      "pairs": 115,
+      "latest": "4.52.0",
+      "pairs": 134,
       "blocked": 0
     },
     {
@@ -886,8 +886,8 @@
       "stars": 117,
       "homepage": "https://www.datadoghq.com",
       "release_notes_url": "",
-      "latest": "3.289.0",
-      "pairs": 691,
+      "latest": "3.289.1",
+      "pairs": 710,
       "blocked": 0
     },
     {
@@ -1928,8 +1928,8 @@
       "stars": 255,
       "homepage": "https://www.jenkins.io/",
       "release_notes_url": "",
-      "latest": "5.15.19",
-      "pairs": 626,
+      "latest": "5.15.20",
+      "pairs": 645,
       "blocked": 0
     },
     {
@@ -2818,9 +2818,9 @@
       "stars": 23,
       "homepage": "https://github.com/stefanprodan/podinfo",
       "release_notes_url": "",
-      "latest": "7.0.0",
-      "pairs": 55,
-      "blocked": 19
+      "latest": "7.1.0",
+      "pairs": 74,
+      "blocked": 37
     },
     {
       "id": "policy-reporter/policy-reporter",
@@ -3166,8 +3166,8 @@
       "stars": 18,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "4.58.0",
-      "pairs": 144,
+      "latest": "4.59.0",
+      "pairs": 163,
       "blocked": 2
     },
     {
@@ -3478,9 +3478,11 @@
       "stars": 24,
       "homepage": "https://github.com/VictoriaMetrics/helm-charts",
       "release_notes_url": "",
-      "latest": "0.57.0",
+      "latest": "0.58.0",
       "pairs": 114,
-      "blocked": 3
+      "blocked": 3,
+      "failed": 19,
+      "error": "digest mismatch for victoria-metrics-cluster@0.58.0"
     },
     {
       "id": "victoriametrics/victoria-metrics-k8s-stack",
@@ -3490,9 +3492,11 @@
       "stars": 47,
       "homepage": "https://github.com/VictoriaMetrics/helm-charts",
       "release_notes_url": "",
-      "latest": "0.100.2",
+      "latest": "0.101.0",
       "pairs": 264,
-      "blocked": 1
+      "blocked": 1,
+      "failed": 19,
+      "error": "digest mismatch for victoria-metrics-k8s-stack@0.101.0"
     },
     {
       "id": "victoriametrics/victoria-metrics-operator",
@@ -3514,9 +3518,11 @@
       "stars": 12,
       "homepage": "",
       "release_notes_url": "",
-      "latest": "0.53.0",
+      "latest": "0.54.0",
       "pairs": 105,
-      "blocked": 3
+      "blocked": 3,
+      "failed": 19,
+      "error": "digest mismatch for victoria-metrics-single@0.54.0"
     },
     {
       "id": "vmware-tanzu/velero",
