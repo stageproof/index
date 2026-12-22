@@ -1,0 +1,92 @@
+{
+  "from_sha256": "79c999e3a1bfe42b15d71bd480ce029c21b4ded8d1e70f1ceac9a19bf5bef89a",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "0.32.1",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 4 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "upgrade signals",
+          "status": "warn",
+          "summary": "2 named changes"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "1 new or changed image tag checked"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "pass",
+          "summary": "Kubernetes 1.35.0 accepted the upgrade"
+        },
+        {
+          "name": "impact",
+          "status": "warn",
+          "summary": "Compared rendered objects. No object is in both charts to diff as a stored form."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "pass",
+          "summary": "current Kubernetes was checked by API server 1.35.0"
+        }
+      ],
+      "exit_code": 0,
+      "findings": [
+        {
+          "message": "Helm will delete objects the new chart does not render: ClusterRoleBinding/default/stageproof-rel-headlamp-admin, Deployment/default/stageproof-rel-headlamp, Secret/default/oidc, Service/default/stageproof-rel-headlamp, ServiceAccount/default/stageproof-rel-headlamp.",
+          "rule_id": "impact.delete",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ClusterRoleBinding/default/stageproof-rel-headlamp-admin, Deployment/stageproof-check/stageproof-rel-headlamp",
+          "message": "Chart default `clusterRoleBinding.create` changed from `true` to `null` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "clusterRoleBinding.create",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "helm template 0.47.0 failed: exit status 1\nError: execution error at (headlamp/templates/clusterrolebinding.yaml:10:6): Cannot resolve the previous Deployment for Helm release \"stageproof-rel\"; set clusterRoleBinding.create explicitly to true or false. Client-side dry runs and helm diff cannot read the cluster; use --dry-run=server instead\n\nUse --debug flag to render out invalid YAML",
+          "file": "0.47.0",
+          "message": "The new chart did not render with `--is-upgrade`; Stageproof fell back to install-mode rendering.",
+          "rule_id": "helm.template.upgrade_fallback",
+          "severity": "warning"
+        },
+        {
+          "detail": "Stageproof does not read that project's upgrade notes. A skip of more than one minor version, or a new major version, is named here and does not block.",
+          "message": "Chart version moves from 0.32.1 to 0.47.0, skipping 14 minor versions.",
+          "rule_id": "helm.release.version_span",
+          "severity": "warning"
+        },
+        {
+          "detail": "This is the chart's declared application version. It is not a test that the registry tag exists.",
+          "message": "appVersion moves from 0.32.0 to 0.47.0. The image that the chart runs may change with it.",
+          "rule_id": "helm.release.app_version_changed",
+          "severity": "warning"
+        }
+      ],
+      "head_ref": "0.47.0",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "PASSED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://kubernetes-sigs.github.io/headlamp/ --chart headlamp --from 0.32.1 --to 0.47.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "f9cccc58fbb4a3da393a482ac73415fd6b42666999c8f1cfe8469d1094a5be2f"
+}

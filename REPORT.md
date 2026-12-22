@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 28838. Blocked: 2319. Not checked: 968. Passed: 25551.
+Upgrade pairs: 29315. Blocked: 2362. Not checked: 972. Passed: 25981.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -32,13 +32,13 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 |---|---:|
 | only a removed API | 647 |
 | only a chart-defaults render problem | 273 |
-| an upgrade hazard | 1241 |
+| an upgrade hazard | 1284 |
 | more than one of those | 158 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 6621
+- `v0.8.0`: 7098
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -51,8 +51,8 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `crd.not_upgraded_by_helm` | 572 | 2158 |
-| `k8s.apply.immutable_field` | 571 | 674 |
+| `k8s.apply.immutable_field` | 599 | 702 |
+| `crd.not_upgraded_by_helm` | 587 | 2179 |
 | `supply.image.not_found` | 258 | 400 |
 | `k8s.upgrade.immutable_selector_changed` | 239 | 298 |
 | `k8s.apply.invalid` | 153 | 690 |
@@ -78,16 +78,6 @@ API `policy/v1beta1` (PodSecurityPolicy) is not served by Kubernetes 1.35.0.
 stageproof check --repo https://charts.releases.teleport.dev --chart teleport-cluster --from 10.2.0 --to 10.2.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
-### `crd.not_upgraded_by_helm`
-
-`prometheus-community/kube-prometheus-stack` 92.22.0 to 93.9.0, report `v0.4.0`.
-
-The CRD alertmanagers.monitoring.coreos.com under crds/ changed (spec.clusterTLS.server.clientAuthType enum, spec.web.tlsConfig.clientAuthType enum). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.
-
-```
-stageproof check --repo https://prometheus-community.github.io/helm-charts --chart kube-prometheus-stack --from 92.22.0 --to 93.9.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
-```
-
 ### `k8s.apply.immutable_field`
 
 `jfrog/artifactory` 107.104.17 to 107.111.4, report `v0.5.1`.
@@ -96,6 +86,16 @@ Kubernetes rejected the update. `spec` is immutable.
 
 ```
 stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.104.17 --to 107.111.4 --values-proof full --current-k8s 1.35 --api-server auto --format json
+```
+
+### `crd.not_upgraded_by_helm`
+
+`prometheus-community/kube-prometheus-stack` 92.22.0 to 93.9.0, report `v0.4.0`.
+
+The CRD alertmanagers.monitoring.coreos.com under crds/ changed (spec.clusterTLS.server.clientAuthType enum, spec.web.tlsConfig.clientAuthType enum). Plain Helm does not upgrade CRDs in that directory. helm upgrade leaves the CRD already in the cluster as it is, and CRDs are not installed on upgrade or rollback.
+
+```
+stageproof check --repo https://prometheus-community.github.io/helm-charts --chart kube-prometheus-stack --from 92.22.0 --to 93.9.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `supply.image.not_found`

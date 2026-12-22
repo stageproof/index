@@ -1,0 +1,127 @@
+{
+  "from_sha256": "428931fd43183e0eb744ca74a14f8a46c9566164e7937ef09086a26898d2f07c",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "8.0.0",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 16 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "no new or changed image"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "pass",
+          "summary": "Kubernetes 1.35.0 accepted the upgrade"
+        },
+        {
+          "name": "impact",
+          "status": "pass",
+          "summary": "Compared stored objects for 14 of 16 objects, and rendered objects for the rest."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "pass",
+          "summary": "current Kubernetes was checked by API server 1.35.0"
+        }
+      ],
+      "exit_code": 0,
+      "findings": [
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.livenessProbe.httpGet.path` changed from `/ping` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.livenessProbe.httpGet.path",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.livenessProbe.httpGet.port` changed from `zabbix-web` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.livenessProbe.httpGet.port",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.livenessProbe.httpGet.scheme` changed from `HTTP` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.livenessProbe.httpGet.scheme",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.readinessProbe.httpGet.path` changed from `/ping` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.readinessProbe.httpGet.path",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.readinessProbe.httpGet.port` changed from `zabbix-web` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.readinessProbe.httpGet.port",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "message": "Chart default `zabbixWeb.readinessProbe.httpGet.scheme` changed from `HTTP` to `unset` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "zabbixWeb.readinessProbe.httpGet.scheme",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-server changed at spec.template.metadata.labels.helm.sh/chart. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-server",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web changed at spec.template.metadata.labels.helm.sh/chart. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-web",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "message": "The pod template of Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-webservice changed at spec.template.metadata.labels.helm.sh/chart. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "Deployment/stageproof-check/stageproof-rel-zabbix-zabbix-webservice",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "message": "The pod template of StatefulSet/stageproof-check/stageproof-rel-zabbix-postgresql changed at spec.template.metadata.labels.helm.sh/chart. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-zabbix-postgresql",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        }
+      ],
+      "head_ref": "8.0.2",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "PASSED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://zabbix-community.github.io/helm-zabbix/ --chart zabbix --from 8.0.0 --to 8.0.2 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "3ac5d25162655c62299b0b66bbb7bb44342d1b89da57bf46420a0b92825881c8"
+}
