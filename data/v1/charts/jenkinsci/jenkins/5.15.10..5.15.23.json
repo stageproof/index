@@ -1,0 +1,112 @@
+{
+  "from_sha256": "8e65662c4b2f424648aefed35cf76b9b4eb791e1be4d4eb99e33641068514cea",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "5.15.10",
+      "checked": "files, API server 1.35.0",
+      "checks": [
+        {
+          "name": "helm template",
+          "status": "pass",
+          "summary": "rendered 14 Kubernetes objects cleanly"
+        },
+        {
+          "name": "values.yaml AST",
+          "status": "pass",
+          "summary": "no custom -f overlay passed (default chart values verified)"
+        },
+        {
+          "name": "upgrade signals",
+          "status": "warn",
+          "summary": "1 named change"
+        },
+        {
+          "name": "image tags",
+          "status": "pass",
+          "summary": "4 new or changed image tags checked"
+        },
+        {
+          "name": "API server 1.35.0",
+          "status": "pass",
+          "summary": "Kubernetes 1.35.0 accepted the upgrade"
+        },
+        {
+          "name": "impact",
+          "status": "pass",
+          "summary": "Compared stored objects for 12 of 13 objects, and rendered objects for the rest."
+        },
+        {
+          "name": "k8s 1.35 compatibility",
+          "status": "pass",
+          "summary": "current Kubernetes was checked by API server 1.35.0"
+        }
+      ],
+      "exit_code": 0,
+      "findings": [
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-jenkins-jenkins-jcasc-config, Pod/stageproof-check/stageproof-rel-ui-test-uoizj, Pod/stageproof-check/stageproof-rel-ui-test-xvl2o",
+          "message": "Chart default `agent.image.tag` changed from `3398.v6017b_7079644-1-jdk25` to `3398.v6017b_7079644-2-jdk25` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "agent.image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Pod/stageproof-check/stageproof-rel-ui-test-0iy60, Pod/stageproof-check/stageproof-rel-ui-test-xvl2o",
+          "message": "Chart default `controller.JCasC.authorizationStrategy` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.JCasC.authorizationStrategy",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Pod/stageproof-check/stageproof-rel-ui-test-elk0a, Pod/stageproof-check/stageproof-rel-ui-test-xvl2o",
+          "message": "Chart default `controller.JCasC.securityRealm` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.JCasC.securityRealm",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: ConfigMap/stageproof-check/stageproof-rel-jenkins, Pod/stageproof-check/stageproof-rel-ui-test-q0p5r, Pod/stageproof-check/stageproof-rel-ui-test-xvl2o, StatefulSet/stageproof-check/stageproof-rel-jenkins",
+          "message": "Chart default `controller.installPlugins` changed and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.installPlugins",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "detail": "Affected objects: Pod/stageproof-check/stageproof-rel-ui-test-09hmp, Pod/stageproof-check/stageproof-rel-ui-test-xvl2o, StatefulSet/stageproof-check/stageproof-rel-jenkins",
+          "message": "Chart default `controller.sidecars.configAutoReload.image.tag` changed from `2.14.3` to `2.18.0` and the rendered objects differ.",
+          "proof": "render",
+          "resource": "controller.sidecars.configAutoReload.image.tag",
+          "rule_id": "helm.values.default_changed",
+          "severity": "warning"
+        },
+        {
+          "message": "The pod template of StatefulSet/stageproof-check/stageproof-rel-jenkins changed at spec.template.metadata.annotations.checksum/config. The pods will restart. A restart is normal for an upgrade.",
+          "resource": "StatefulSet/stageproof-check/stageproof-rel-jenkins",
+          "rule_id": "impact.restart",
+          "severity": "info"
+        },
+        {
+          "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
+          "message": "3 container images changed. ConfigMap/stageproof-check/stageproof-rel-jenkins-jenkins-jcasc-config jenkins/inbound-agent image moves from jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25 to jenkins/inbound-agent:3398.v6017b_7079644-2-jdk25. 2 references in StatefulSet/stageproof-check/stageproof-rel-jenkins move from docker.io/kiwigrid/k8s-sidecar:2.14.3 to docker.io/kiwigrid/k8s-sidecar:2.18.0.",
+          "rule_id": "helm.image.changed",
+          "severity": "warning"
+        }
+      ],
+      "head_ref": "5.15.23",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "PASSED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://charts.jenkins.io/ --chart jenkins --from 5.15.10 --to 5.15.23 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "6f17bb0eb086ffa1be5eddbdd31e42f3d08be683346e6c87c6a4d1ae5274fdb8"
+}
