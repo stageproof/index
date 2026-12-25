@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 5 not checked, 285 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 29828. Blocked: 2405. Not checked: 972. Passed: 26451.
+Upgrade pairs: 29903. Blocked: 2425. Not checked: 972. Passed: 26506.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -32,13 +32,13 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 |---|---:|
 | only a removed API | 647 |
 | only a chart-defaults render problem | 285 |
-| an upgrade hazard | 1315 |
+| an upgrade hazard | 1335 |
 | more than one of those | 158 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 7611
+- `v0.8.0`: 7686
 - `v0.5.1`: 1656
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -51,7 +51,7 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `k8s.apply.immutable_field` | 621 | 724 |
+| `k8s.apply.immutable_field` | 632 | 735 |
 | `crd.not_upgraded_by_helm` | 609 | 2227 |
 | `supply.image.not_found` | 258 | 400 |
 | `k8s.upgrade.immutable_selector_changed` | 252 | 311 |
@@ -59,7 +59,7 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | `k8s.apply.invalid` | 153 | 690 |
 | `helm.values.new_required_unset` | 88 | 96 |
 | `impact.delete.crd` | 72 | 384 |
-| `impact.delete.pvc` | 27 | 29 |
+| `impact.delete.pvc` | 36 | 38 |
 | `crd.existing_object_invalid` | 9 | 32 |
 | `impact.delete.namespace` | 5 | 9 |
 | `impact.delete.statefulset` | 1 | 1 |
