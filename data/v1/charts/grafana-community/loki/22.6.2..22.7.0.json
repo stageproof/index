@@ -1,0 +1,28 @@
+{
+  "from_sha256": "19e23ae39b283289740ba3faf541c9c102ba50664ef83ffb8a8f60d5a870b8cd",
+  "k8s_results": {
+    "1.35": {
+      "adapter": "helm",
+      "base_ref": "22.6.2",
+      "checked": "files",
+      "checks": [
+        {
+          "name": "baseline helm template",
+          "status": "fail",
+          "summary": "helm template 22.6.2 failed: exit status 1\nError: values don't meet the specifications of the schema(s) in the following chart(s):\nloki:\n- at '/loki/useTestSchema': got string, want null or boolean"
+        }
+      ],
+      "exit_code": 2,
+      "head_ref": "22.7.0",
+      "schema_version": 1,
+      "target_k8s": "1.35",
+      "verdict": "NOT CHECKED"
+    }
+  },
+  "notice": "chart defaults only; run with your values files",
+  "reproduce_command": "stageproof check --repo https://grafana-community.github.io/helm-charts/ --chart loki --from 22.6.2 --to 22.7.0 --values-proof full --current-k8s 1.35 --api-server auto --format json",
+  "schema_version": 1,
+  "scope": "chart-defaults-only",
+  "stageproof_version": "v0.8.0",
+  "to_sha256": "1d6dbff507039d675f9f7ca2c6255c7694cdae0692e991ad826337afe7110d01"
+}

@@ -610,8 +610,8 @@
       "stars": 13,
       "homepage": "https://www.valkey.io",
       "release_notes_url": "",
-      "latest": "0.28.1",
-      "pairs": 117,
+      "latest": "0.28.2",
+      "pairs": 136,
       "blocked": 0
     },
     {
@@ -1498,8 +1498,8 @@
       "stars": 57,
       "homepage": "https://grafana.com",
       "release_notes_url": "",
-      "latest": "15.5.4",
-      "pairs": 435,
+      "latest": "15.6.0",
+      "pairs": 454,
       "blocked": 1
     },
     {
@@ -1510,8 +1510,8 @@
       "stars": 57,
       "homepage": "https://grafana-community.github.io/helm-charts",
       "release_notes_url": "",
-      "latest": "22.6.1",
-      "pairs": 558,
+      "latest": "22.7.0",
+      "pairs": 577,
       "blocked": 2
     },
     {
@@ -1776,7 +1776,9 @@
       "release_notes_url": "",
       "latest": "0.14.0",
       "pairs": 45,
-      "blocked": 0
+      "blocked": 0,
+      "failed": 1,
+      "error": "https://ghcr.io/v2/immich-app/immich-charts/immich/manifests/0.13.4: 429 Too Many Requests"
     },
     {
       "id": "influxdata/influxdb2",
@@ -2278,9 +2280,7 @@
       "release_notes_url": "",
       "latest": "2.8.1",
       "pairs": 49,
-      "blocked": 31,
-      "failed": 1,
-      "error": "digest mismatch for mailu@2.2.2"
+      "blocked": 31
     },
     {
       "id": "mariadb-operator/mariadb-operator",
@@ -2880,8 +2880,8 @@
       "stars": 1237,
       "homepage": "https://github.com/prometheus-operator/kube-prometheus",
       "release_notes_url": "",
-      "latest": "96.9.5",
-      "pairs": 908,
+      "latest": "96.10.0",
+      "pairs": 927,
       "blocked": 11
     },
     {
@@ -2964,8 +2964,8 @@
       "stars": 17,
       "homepage": "https://github.com/percona/mongodb_exporter",
       "release_notes_url": "",
-      "latest": "4.2.0",
-      "pairs": 75,
+      "latest": "4.2.1",
+      "pairs": 94,
       "blocked": 0
     },
     {
@@ -3012,9 +3012,9 @@
       "stars": 46,
       "homepage": "https://github.com/prometheus-community/postgres_exporter",
       "release_notes_url": "",
-      "latest": "8.4.0",
-      "pairs": 86,
-      "blocked": 29
+      "latest": "8.4.1",
+      "pairs": 105,
+      "blocked": 36
     },
     {
       "id": "prometheus-community/prometheus-pushgateway",
