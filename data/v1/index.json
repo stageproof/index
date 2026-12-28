@@ -250,8 +250,8 @@
       "stars": 20,
       "homepage": "https://www.runatlantis.io",
       "release_notes_url": "",
-      "latest": "7.9.0",
-      "pairs": 155,
+      "latest": "7.9.1",
+      "pairs": 174,
       "blocked": 0
     },
     {
@@ -586,8 +586,8 @@
       "stars": 21,
       "homepage": "https://www.rabbitmq.com",
       "release_notes_url": "",
-      "latest": "0.21.35",
-      "pairs": 56,
+      "latest": "0.22.0",
+      "pairs": 75,
       "blocked": 0
     },
     {
@@ -1838,7 +1838,7 @@
       "pairs": 103,
       "blocked": 1,
       "failed": 1,
-      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
+      "error": "chart base is not in https://istio-release.storage.googleapis.com/charts"
     },
     {
       "id": "istio-official/cni",
@@ -1852,7 +1852,7 @@
       "pairs": 103,
       "blocked": 0,
       "failed": 1,
-      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
+      "error": "chart cni is not in https://istio-release.storage.googleapis.com/charts"
     },
     {
       "id": "istio-official/gateway",
@@ -1866,7 +1866,7 @@
       "pairs": 103,
       "blocked": 2,
       "failed": 1,
-      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
+      "error": "chart gateway is not in https://istio-release.storage.googleapis.com/charts"
     },
     {
       "id": "istio-official/istiod",
@@ -1880,7 +1880,7 @@
       "pairs": 103,
       "blocked": 0,
       "failed": 1,
-      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
+      "error": "chart istiod is not in https://istio-release.storage.googleapis.com/charts"
     },
     {
       "id": "istio-official/ztunnel",
@@ -1894,7 +1894,7 @@
       "pairs": 103,
       "blocked": 0,
       "failed": 1,
-      "error": "https://istio-release.storage.googleapis.com/charts/index.yaml: 403 Forbidden"
+      "error": "chart ztunnel is not in https://istio-release.storage.googleapis.com/charts"
     },
     {
       "id": "jaegertracing/jaeger",
@@ -1928,8 +1928,8 @@
       "stars": 255,
       "homepage": "https://www.jenkins.io/",
       "release_notes_url": "",
-      "latest": "5.16.1",
-      "pairs": 740,
+      "latest": "5.16.3",
+      "pairs": 759,
       "blocked": 0
     },
     {
@@ -2120,9 +2120,9 @@
       "stars": 15,
       "homepage": "https://kubeshark.com",
       "release_notes_url": "",
-      "latest": "53.6.0",
-      "pairs": 44,
-      "blocked": 13
+      "latest": "53.7.0",
+      "pairs": 63,
+      "blocked": 22
     },
     {
       "id": "kubevela/vela-core",
@@ -2878,8 +2878,8 @@
       "stars": 1237,
       "homepage": "https://github.com/prometheus-operator/kube-prometheus",
       "release_notes_url": "",
-      "latest": "96.11.0",
-      "pairs": 946,
+      "latest": "96.11.1",
+      "pairs": 965,
       "blocked": 11
     },
     {
@@ -2902,9 +2902,11 @@
       "stars": 559,
       "homepage": "https://prometheus.io/",
       "release_notes_url": "",
-      "latest": "31.3.1",
-      "pairs": 314,
-      "blocked": 0
+      "latest": "31.3.3",
+      "pairs": 332,
+      "blocked": 0,
+      "failed": 1,
+      "error": "digest mismatch for prometheus@31.0.0"
     },
     {
       "id": "prometheus-community/prometheus-adapter",
@@ -3238,8 +3240,8 @@
       "stars": 21,
       "homepage": "https://www.sonatype.com/products/sonatype-nexus-repository",
       "release_notes_url": "",
-      "latest": "99.2.0",
-      "pairs": 159,
+      "latest": "99.3.0",
+      "pairs": 178,
       "blocked": 2
     },
     {
