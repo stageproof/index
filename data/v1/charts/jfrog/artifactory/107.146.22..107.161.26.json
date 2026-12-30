@@ -224,7 +224,7 @@
         },
         {
           "detail": "The render names a different image, including images on custom resources and images passed as container arguments. Whether that tag exists is a separate check.",
-          "message": "6 container images changed. Deployment/default/stageproof-rel-artifactory-nginx.template.spec.containers[0] nginx container moves from releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.146.22 to releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.26. Deployment/default/stageproof-rel-artifactory-nginx.template.spec.initContainers[0] setup container moves from releases-docker.jfrog.io/ubi9/ubi-minimal:9.8.1779809423 to releases-docker.jfrog.io/jfrog/echo-mini:20260907. StatefulSet/default/stageproof-rel-artifactory.template.spec.containers[0] router container moves from releases-docker.jfrog.io/jfrog/router:7.320.39 to releases-docker.jfrog.io/jfrog/router:7.729.51. StatefulSet/default/stageproof-rel-artifactory releases-docker.jfrog.io/jfrog/artifactory-pro image moves from releases-docker.jfrog.io/jfrog/artifactory-pro:7.146.22 to releases-docker.jfrog.io/jfrog/artifactory-pro:7.161.26. StatefulSet/default/stageproof-rel-artifactory releases-docker.jfrog.io/jfrog/observability image moves from releases-docker.jfrog.io/jfrog/observability:2.33.3 to releases-docker.jfrog.io/jfrog/observability:2.47.10. StatefulSet/stageproof-check/stageproof-rel-postgresql.template.spec.containers[0] postgresql container moves from releases-docker.jfrog.io/bitnami/postgresql:17.6.0-debian-12-r2 to releases-docker.jfrog.io/echohq/postgres:17.10-helm-20260716.",
+          "message": "7 container images changed. Deployment/default/stageproof-rel-artifactory-nginx.template.spec.containers[0] nginx container moves from releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.146.22 to releases-docker.jfrog.io/jfrog/nginx-artifactory-pro:7.161.26. 4 references across 2 workloads move from releases-docker.jfrog.io/ubi9/ubi-minimal:9.8.1779809423 to releases-docker.jfrog.io/jfrog/echo-mini:20260907 (Deployment/default/stageproof-rel-artifactory-nginx, StatefulSet/default/stageproof-rel-artifactory). StatefulSet/default/stageproof-rel-artifactory.template.spec.containers[0] router container moves from releases-docker.jfrog.io/jfrog/router:7.320.39 to releases-docker.jfrog.io/jfrog/router:7.729.51. StatefulSet/stageproof-check/stageproof-rel-postgresql.template.spec.containers[0] postgresql container moves from releases-docker.jfrog.io/bitnami/postgresql:17.6.0-debian-12-r2 to releases-docker.jfrog.io/echohq/postgres:17.10-helm-20260716.",
           "rule_id": "helm.image.changed",
           "severity": "warning"
         },
@@ -253,6 +253,6 @@
   "reproduce_command": "stageproof check --repo https://charts.jfrog.io --chart artifactory --from 107.146.22 --to 107.161.26 --values-proof full --current-k8s 1.35 --api-server auto --format json",
   "schema_version": 1,
   "scope": "chart-defaults-only",
-  "stageproof_version": "v0.5.1",
+  "stageproof_version": "v0.8.0",
   "to_sha256": "8f64c314fc13cf25c98b4a76c016d76a84cc2a914b545f4bbf4ec9fb5eda7996"
 }

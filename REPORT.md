@@ -4,11 +4,11 @@ These numbers are chart defaults only. They are not a check of any cluster's val
 
 The stored files were checked against Kubernetes 1.35. A removed API is a finding about that minor.
 
-Newest adjacent upgrade: 12 charts blocked, 6 not checked, 282 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
+Newest adjacent upgrade: 10 charts blocked, 6 not checked, 284 passed, 0 with no adjacent step. That is 300 charts with a stored pair.
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 30623. Blocked: 2491. Not checked: 978. Passed: 27154.
+Upgrade pairs: 30737. Blocked: 2503. Not checked: 978. Passed: 27256.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -19,6 +19,29 @@ A stored pair names a version that is not in that chart's `meta.json` versions l
 - `apache-solr/solr-operator` version `0.2.6` is named by 1 stored pair
 - `apache-solr/solr-operator` version `0.2.7` is named by 1 stored pair
 - `apache-solr/solr-operator` version `0.2.8` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.21` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.22` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.29` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.32` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.36` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.40` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.42` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.45` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.49` is named by 1 stored pair
+- `jfrog/artifactory` version `107.161.51` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.10` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.17` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.18` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.21` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.27` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.31` is named by 1 stored pair
+- `jfrog/artifactory` version `107.173.35` is named by 19 stored pairs
+- `jfrog/artifactory` version `107.173.8` is named by 1 stored pair
+- `jfrog/artifactory-oss` version `107.146.31` is named by 1 stored pair
+- `jfrog/artifactory-oss` version `107.146.41` is named by 1 stored pair
+- `jfrog/artifactory-oss` version `107.161.21` is named by 1 stored pair
+- `jfrog/artifactory-oss` version `107.161.22` is named by 1 stored pair
+- `jfrog/artifactory-oss` version `107.161.29` is named by 19 stored pairs
 - `rook/rook-ceph` version `v1.21.2` is named by 1 stored pair
 - `rook/rook-ceph` version `v1.21.3` is named by 1 stored pair
 - `rook/rook-ceph-cluster` version `v1.21.2` is named by 1 stored pair
@@ -32,14 +55,14 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 |---|---:|
 | only a removed API | 647 |
 | only a chart-defaults render problem | 292 |
-| an upgrade hazard | 1394 |
+| an upgrade hazard | 1406 |
 | more than one of those | 158 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 8406
-- `v0.5.1`: 1656
+- `v0.8.0`: 8556
+- `v0.5.1`: 1620
 - `v0.5.2`: 617
 - `v0.6.1`: 407
 - `v0.5.0`: 171
@@ -51,7 +74,7 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 | Rule | Pairs | Findings |
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
-| `k8s.apply.immutable_field` | 653 | 774 |
+| `k8s.apply.immutable_field` | 665 | 803 |
 | `crd.not_upgraded_by_helm` | 621 | 2263 |
 | `supply.image.not_found` | 296 | 613 |
 | `k8s.upgrade.immutable_selector_changed` | 273 | 350 |
