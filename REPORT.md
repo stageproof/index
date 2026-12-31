@@ -8,7 +8,7 @@ Newest adjacent upgrade: 10 charts blocked, 6 not checked, 284 passed, 0 with no
 
 300 charts are listed. 300 have a stored pair.
 
-Upgrade pairs: 30737. Blocked: 2503. Not checked: 978. Passed: 27256.
+Upgrade pairs: 30946. Blocked: 2548. Not checked: 983. Passed: 27415.
 
 A pair is blocked when any Kubernetes minor in the file is BLOCKED. Otherwise a pair with any NOT CHECKED minor is not checked. The rest are passed.
 
@@ -55,13 +55,13 @@ A chart-defaults render problem is `helm.template.render_failed`, `helm.values.n
 |---|---:|
 | only a removed API | 647 |
 | only a chart-defaults render problem | 292 |
-| an upgrade hazard | 1406 |
+| an upgrade hazard | 1451 |
 | more than one of those | 158 |
 
 ## Stageproof version
 
 - `v0.4.0`: 19366
-- `v0.8.0`: 8556
+- `v0.8.0`: 8765
 - `v0.5.1`: 1620
 - `v0.5.2`: 617
 - `v0.6.1`: 407
@@ -75,14 +75,14 @@ Pairs is the number of upgrade files that contain the rule. Findings counts each
 |---|---:|---:|
 | `k8s.api.removed` | 688 | 3284 |
 | `k8s.apply.immutable_field` | 665 | 803 |
-| `crd.not_upgraded_by_helm` | 621 | 2263 |
+| `crd.not_upgraded_by_helm` | 649 | 2429 |
 | `supply.image.not_found` | 296 | 613 |
 | `k8s.upgrade.immutable_selector_changed` | 273 | 350 |
 | `helm.template.render_failed` | 162 | 162 |
 | `k8s.apply.invalid` | 153 | 690 |
 | `helm.values.new_required_unset` | 95 | 103 |
 | `impact.delete.crd` | 72 | 384 |
-| `impact.delete.pvc` | 36 | 38 |
+| `impact.delete.pvc` | 53 | 55 |
 | `crd.existing_object_invalid` | 9 | 32 |
 | `impact.delete.namespace` | 5 | 9 |
 | `impact.delete.statefulset` | 1 | 1 |
@@ -183,12 +183,12 @@ stageproof check --repo https://operator.min.io --chart operator --from 6.0.4 --
 
 ### `impact.delete.pvc`
 
-`open-webui/open-webui` 12.0.0 to 12.0.1, report `v0.4.0`.
+`open-webui/open-webui` 19.3.0 to 20.2.0, report `v0.8.0`.
 
-replaced: delete then create. Helm will delete PersistentVolumeClaim/stageproof-check/stageproof-rel. The data on that claim goes with it. PersistentVolumeClaim/stageproof-check/stageproof-rel-pipelines is created in its place.
+Helm will delete PersistentVolumeClaim/stageproof-check/stageproof-rel-pipelines. The data on that claim goes with it.
 
 ```
-stageproof check --repo https://helm.openwebui.com --chart open-webui --from 12.0.0 --to 12.0.1 --values-proof full --current-k8s 1.35 --api-server auto --format json
+stageproof check --repo https://helm.openwebui.com --chart open-webui --from 19.3.0 --to 20.2.0 --values-proof full --current-k8s 1.35 --api-server auto --format json
 ```
 
 ### `crd.existing_object_invalid`
